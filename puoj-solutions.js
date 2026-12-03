@@ -295,7 +295,7 @@ window.PUOJ_SOLUTIONS={
         "4 3 1 9"
       ]
     ],
-    "note": "Bản độc lập để học, khi thi giữ nguyên khung đề. BST lệch có thể O(n²); chưa AC.",
+    "note": "Bản độc lập để học, khi thi giữ nguyên khung đề. BST lệch có thể O(n²); chưa AC. Phiên bản thi cần giữ nguyên code createNode và các phần đã cho.",
     "cpp": "#include <cstdio>\n#include <cstdlib>\ntypedef struct Node {int data;struct Node*left,*right;}Node;\nNode* createNode(int data){Node*p=new Node;if(!p)exit(1);p->data=data;p->left=p->right=nullptr;return p;}\nNode* insert(Node*root,int x){Node**p=&root;while(*p){if(x==(*p)->data)return root;if(x<(*p)->data)p=&(*p)->left;else p=&(*p)->right;}*p=createNode(x);return root;}\nstatic Node* stack[100005];\nvoid preorder(Node*root){int top=0;if(root)stack[top++]=root;while(top){Node*p=stack[--top];printf(\"%d \",p->data);if(p->right)stack[top++]=p->right;if(p->left)stack[top++]=p->left;}}\nint main(){int n,x;Node*root=nullptr;scanf(\"%d\",&n);for(int i=0;i<n;i++){scanf(\"%d\",&x);root=insert(root,x);}preorder(root);puts(\"\");return 0;}",
     "status": "Tham khảo, chưa nộp PUOJ"
   },
@@ -469,7 +469,7 @@ window.PUOJ_SOLUTIONS={
     ],
     "note": "Đề mẫu chỉ còn một phần tử, chưa phân biệt thứ tự in nhiều phần tử; chọn thứ tự LIFO như Stack hai.",
     "cpp": "#include <cstdio>\nint main(){\nint n,t,x,top=0;static int a[1000];scanf(\"%d\",&n);while(n--){scanf(\"%d\",&t);if(t==1){if(top)top--;}else if(t==2){scanf(\"%d\",&x);if(top<1000)a[top++]=x;}}for(int i=top-1;i>=0;i--)printf(\"%s%d\",i==top-1?\"\":\" \",a[i]);puts(\"\");\nreturn 0;\n}",
-    "status": "Tham khảo, chưa nộp PUOJ"
+    "status": "Lời giải tham khảo – thứ tự nhiều phần tử chưa rõ trong mẫu"
   },
   "queue": {
     "desc": "Queue tối đa 500 phần tử, loại 1 dequeue, loại 2 u enqueue, in trạng thái cuối theo FIFO.",
@@ -589,7 +589,7 @@ window.PUOJ_SOLUTIONS={
     ],
     "note": "O(T log n). Đề không quy định trường hợp x>u_n; code giả định có kết quả trong n phần tử.",
     "cpp": "#include <cstdio>\nint main(){\nlong long n,x;int T;scanf(\"%lld%d\",&n,&T);while(T--){scanf(\"%lld\",&x);long long l=1,r=n;while(l<r){long long m=l+(r-l)/2;if(m*m+1>=x)r=m;else l=m+1;}printf(\"%lld\\n\",l*l+1);}\nreturn 0;\n}",
-    "status": "Tham khảo, chưa nộp PUOJ"
+    "status": "Lời giải tham khảo – đề không nêu trường hợp x vượt u_n"
   },
   "find2": {
     "desc": "Mỗi x, in Y nếu tồn tại, N nếu không.",
@@ -636,5 +636,219 @@ window.PUOJ_SOLUTIONS={
     "note": "O(n log n), chiều cao bằng nhau không được tính.",
     "cpp": "#include <cstdio>\nstatic long long a[200005],tmp[200005];\nvoid mergeSort(int l,int r){if(l>=r)return;int m=l+(r-l)/2;mergeSort(l,m);mergeSort(m+1,r);int i=l,j=m+1,k=l;while(i<=m&&j<=r)tmp[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<=m)tmp[k++]=a[i++];while(j<=r)tmp[k++]=a[j++];for(k=l;k<=r;k++)a[k]=tmp[k];}\nstatic long long orig[100005];\nint main(){int n;scanf(\"%d\",&n);for(int i=0;i<n;i++){scanf(\"%lld\",&orig[i]);a[i]=orig[i];}mergeSort(0,n-1);for(int i=0;i<n;i++){int l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<orig[i])l=m+1;else r=m;}printf(\"%s%d\",i?\" \":\"\",l);}puts(\"\");return 0;}",
     "status": "Tham khảo, chưa nộp PUOJ"
+  },
+  "div": {
+    "desc": "Bài luyện: chia hai số. Chưa biết PUOJ yêu cầu thương nguyên, thực, làm tròn hay chia số lớn.",
+    "pseudo": "Kiểm tra mẫu và giới hạn trước; nếu yêu cầu thương nguyên thì a/b, nếu thương thực thì ép kiểu.",
+    "code": "long long quotient(long long a,long long b){return a/b;}\ndouble quotientReal(double a,double b){return a/b;}",
+    "cpp": "long long quotient(long long a,long long b){return a/b;}\ndouble quotientReal(double a,double b){return a/b;}",
+    "tests": [
+      [
+        "a=7, b=2",
+        "Thương nguyên 3; thương thực 3.5"
+      ]
+    ],
+    "note": "Điều kiện b khác 0; với phép chia nguyên, thương phải biểu diễn được. Chưa biết đề yêu cầu cách nào.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "iou": {
+    "desc": "Bài luyện giả định: tính IoU của hai hình chữ nhật song song trục, với tọa độ đã chuẩn hóa.",
+    "pseudo": "Tính giao bằng min cạnh phải - max cạnh trái; diện tích hợp = tổng diện tích - giao.",
+    "code": "double min2(double a,double b){return a<b?a:b;}\ndouble max2(double a,double b){return a>b?a:b;}\ndouble iou(double x1,double y1,double x2,double y2,double X1,double Y1,double X2,double Y2){\n double w=max2(0,min2(x2,X2)-max2(x1,X1));\n double h=max2(0,min2(y2,Y2)-max2(y1,Y1));\n double inter=w*h, uni=(x2-x1)*(y2-y1)+(X2-X1)*(Y2-Y1)-inter;\n return uni>0?inter/uni:0;\n}",
+    "cpp": "double iou(double x1,double y1,double x2,double y2,double X1,double Y1,double X2,double Y2){\n auto mn=[](double a,double b){return a<b?a:b;};\n auto mx=[](double a,double b){return a>b?a:b;};\n double w=mx(0,mn(x2,X2)-mx(x1,X1));\n double h=mx(0,mn(y2,Y2)-mx(y1,Y1));\n double inter=w*h, uni=(x2-x1)*(y2-y1)+(X2-X1)*(Y2-Y1)-inter;\n return uni>0?inter/uni:0;\n}",
+    "tests": [
+      [
+        "Hình (0,0,2,2) và (1,1,3,3)",
+        "1/7 ≈ 0.142857"
+      ]
+    ],
+    "note": "Chưa xác định hình dạng, giới hạn, định dạng hoặc quy tắc IoU của đề N gốc.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "tri": {
+    "desc": "Bài luyện kiểm tra điều kiện tam giác; đề 'Lại là tam giác' có thể yêu cầu phân loại hoặc tính thêm.",
+    "pseudo": "Kiểm tra cạnh dương, tổng hai cạnh lớn hơn cạnh còn lại.",
+    "code": "int isTriangle(long long a,long long b,long long c){\n return a>0&&b>0&&c>0&&a+b>c&&a+c>b&&b+c>a;\n}",
+    "cpp": "bool isTriangle(long long a,long long b,long long c){\n return a>0&&b>0&&c>0&&a+b>c&&a+c>b&&b+c>a;\n}",
+    "tests": [
+      [
+        "2 3 4",
+        "true"
+      ],
+      [
+        "1 2 3",
+        "false"
+      ]
+    ],
+    "note": "Giả sử tổng các cạnh không vượt long long. Chưa biết I/O đề.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "djb": {
+    "desc": "Bài luyện DJB2 và va chạm. Chưa xác nhận kích thước bảng, độ rộng hash hay phương pháp xử lý của đề.",
+    "pseudo": "Bắt đầu h=5381; mỗi byte cập nhật h=h*33+c; ánh xạ h%m; nếu bận thì dò theo quy tắc đề.",
+    "code": "#include <stdint.h>\nuint32_t djb2(const char*s){uint32_t h=5381;while(*s)h=h*33+(unsigned char)*s++;return h;}\nint probe(int used[],int m,uint32_t h){for(int k=0;k<m;k++){int i=(int)(((uint64_t)h+k)%m);if(!used[i])return i;}return -1;}",
+    "cpp": "#include <cstdint>\nstd::uint32_t djb2(const char*s){std::uint32_t h=5381;while(*s)h=h*33+static_cast<unsigned char>(*s++);return h;}\nint probe(const bool used[],int m,std::uint32_t h){for(int k=0;k<m;k++){int i=(static_cast<std::uint64_t>(h)+k)%m;if(!used[i])return i;}return -1;}",
+    "tests": [
+      [
+        "djb2(\"a\")",
+        "177670"
+      ]
+    ],
+    "note": "Minh họa hash 32-bit và dò tuyến tính, không khẳng định đề yêu cầu cách này.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "rev": {
+    "desc": "Bài luyện đảo mảng tại chỗ.",
+    "pseudo": "Hai chỉ số l=0,r=n-1; đổi chỗ, tiến l và lùi r.",
+    "code": "void reverseArray(int a[],int n){for(int l=0,r=n-1;l<r;l++,r--){int t=a[l];a[l]=a[r];a[r]=t;}}",
+    "cpp": "void reverseArray(int a[],int n){for(int l=0,r=n-1;l<r;++l,--r){int t=a[l];a[l]=a[r];a[r]=t;}}",
+    "tests": [
+      [
+        "[2,6,7,9]",
+        "[9,7,6,2]"
+      ]
+    ],
+    "note": "O(n). Chưa xác minh I/O bài 325.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "ins": {
+    "desc": "Bài luyện chèn một giá trị vào mảng.",
+    "pseudo": "Dịch phải từ n-1 về pos, gán x, tăng n.",
+    "code": "void insert(int a[],int *n,int pos,int x){for(int i=*n-1;i>=pos;i--)a[i+1]=a[i];a[pos]=x;(*n)++;}",
+    "cpp": "void insert(int a[],int &n,int pos,int x){for(int i=n-1;i>=pos;--i)a[i+1]=a[i];a[pos]=x;++n;}",
+    "tests": [
+      [
+        "a=[4,8,2,6], pos=1, x=7",
+        "[4,7,8,2,6]"
+      ]
+    ],
+    "note": "Hàm dùng pos 0-based và giả sử còn dung lượng. Chưa xác minh đề 436 dùng chỉ số nào.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "minmax": {
+    "desc": "Bài luyện tìm min/max trong DSLK đơn.",
+    "pseudo": "Lấy data đầu làm min/max; duyệt next, cập nhật cả hai.",
+    "code": "typedef struct Node{int data;struct Node*next;}Node;\nint minmax(Node*h,int*mn,int*mx){if(!h)return 0;*mn=*mx=h->data;for(Node*p=h->next;p;p=p->next){if(p->data<*mn)*mn=p->data;if(p->data>*mx)*mx=p->data;}return 1;}",
+    "cpp": "struct Node{int data;Node*next;};\nbool minmax(Node*h,int&mn,int&mx){if(!h)return false;mn=mx=h->data;for(Node*p=h->next;p;p=p->next){if(p->data<mn)mn=p->data;if(p->data>mx)mx=p->data;}return true;}",
+    "tests": [
+      [
+        "4 → 3 → 8",
+        "min=3, max=8"
+      ]
+    ],
+    "note": "Khung hàm và quy tắc rỗng của bài 488 chưa đọc được.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "max": {
+    "desc": "Bài luyện tìm giá trị lớn nhất của mảng.",
+    "pseudo": "Khởi tạo max bằng a[0]; duyệt phần còn lại.",
+    "code": "int arrayMax(const int a[],int n){int m=a[0];for(int i=1;i<n;i++)if(a[i]>m)m=a[i];return m;}",
+    "cpp": "int arrayMax(const int a[],int n){int m=a[0];for(int i=1;i<n;++i)if(a[i]>m)m=a[i];return m;}",
+    "tests": [
+      [
+        "[-5,-2,-8]",
+        "-2"
+      ]
+    ],
+    "note": "Giả sử n>0; chưa xác minh input/output bài 164.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "even": {
+    "desc": "Bài luyện lọc số chẵn.",
+    "pseudo": "Duyệt; nếu a[i]%2==0 thì in.",
+    "code": "#include <stdio.h>\nvoid printEven(const int a[],int n){int first=1;for(int i=0;i<n;i++)if(a[i]%2==0){printf(\"%s%d\",first?\"\":\" \",a[i]);first=0;}puts(\"\");}",
+    "cpp": "#include <iostream>\nvoid printEven(const int a[],int n){bool first=true;for(int i=0;i<n;++i)if(a[i]%2==0){if(!first)std::cout<<' ';std::cout<<a[i];first=false;}std::cout<<'\\n';}",
+    "tests": [
+      [
+        "[1,2,3,0,4]",
+        "2 0 4"
+      ]
+    ],
+    "note": "Chưa xác định đề yêu cầu thêm số lượng hay quy ước khi không có số chẵn.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "rh": {
+    "desc": "Bài luyện thêm đầu DSLK vòng, có tail.",
+    "pseudo": "Nếu rỗng node tự trỏ; nếu không p.next=head; head=p; tail.next=head.",
+    "code": "#include <stdlib.h>\ntypedef struct Node{int data;struct Node*next;}Node;\nvoid pushHead(Node**h,Node**t,int x){Node*p=malloc(sizeof *p);if(!p)exit(1);p->data=x;if(!*h){*h=*t=p;p->next=p;}else{p->next=*h;*h=p;(*t)->next=*h;}}",
+    "cpp": "struct Node{int data;Node*next;};\nvoid pushHead(Node*&h,Node*&t,int x){Node*p=new Node{x,nullptr};if(!h){h=t=p;p->next=p;}else{p->next=h;h=p;t->next=h;}}",
+    "tests": [
+      [
+        "4 → 3 → quay lại 4; thêm 7",
+        "7 → 4 → 3 → quay lại 7"
+      ]
+    ],
+    "note": "O(1) với tail. Chưa xác minh I/O ll04.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "kidhead": {
+    "desc": "Bài luyện thêm đầu DSLK đơn kiểu hoàn thiện hàm.",
+    "pseudo": "Tạo node; nối với head cũ; cập nhật head.",
+    "code": "#include <stdlib.h>\ntypedef struct Node{int data;struct Node*next;}Node;\nvoid pushHead(Node**head,int x){Node*p=malloc(sizeof *p);if(!p)exit(1);p->data=x;p->next=*head;*head=p;}",
+    "cpp": "struct Node{int data;Node*next;};\nvoid pushHead(Node*&head,int x){head=new Node{x,head};}",
+    "tests": [
+      [
+        "4 → 3; thêm 7",
+        "7 → 4 → 3"
+      ]
+    ],
+    "note": "Tên struct/hàm chỉ minh họa, chưa đọc được khung bài 479.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "kidring": {
+    "desc": "Bài luyện xóa đầu danh sách vòng đơn có tail.",
+    "pseudo": "Rỗng: dừng; một node: đặt cả head,tail rỗng; còn nhiều: đổi head và nối tail; giải phóng.",
+    "code": "#include <stdlib.h>\ntypedef struct Node{int data;struct Node*next;}Node;\nvoid popHead(Node**h,Node**t){if(!*h)return;Node*p=*h;if(*h==*t)*h=*t=NULL;else{*h=p->next;(*t)->next=*h;}free(p);}",
+    "cpp": "struct Node{int data;Node*next;};\nvoid popHead(Node*&h,Node*&t){if(!h)return;Node*p=h;if(h==t)h=t=nullptr;else{h=p->next;t->next=h;}delete p;}",
+    "tests": [
+      [
+        "4 → 3 → 8 → quay lại 4",
+        "3 → 8 → quay lại 3"
+      ]
+    ],
+    "note": "Chưa xác minh khung hàm bài 497; có thể đề chỉ cung cấp head.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "sumarr": {
+    "desc": "Bài luyện tính tổng mảng dạng function only.",
+    "pseudo": "Duyệt cộng từng phần tử vào biến long long.",
+    "code": "long long sumArray(const int a[],int n){long long sum=0;for(int i=0;i<n;i++)sum+=a[i];return sum;}",
+    "cpp": "long long sumArray(const int a[],int n){long long sum=0;for(int i=0;i<n;++i)sum+=a[i];return sum;}",
+    "tests": [
+      [
+        "[1,2,3]",
+        "6"
+      ]
+    ],
+    "note": "Chưa đọc được chữ ký chính xác; không tự đổi tên hoặc kiểu trả về khi nộp.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
+  },
+  "aplus": {
+    "desc": "Bài luyện cộng hai số nguyên. A Plus B là mã riêng, không chắc cùng giới hạn với A cộng B 328.",
+    "pseudo": "Đọc hai số, cộng và in; nếu giới hạn lớn hơn long long thì phải dùng thuật toán cộng chuỗi.",
+    "code": "#include <stdio.h>\nint main(void){long long a,b;if(scanf(\"%lld%lld\",&a,&b)==2)printf(\"%lld\\n\",a+b);return 0;}",
+    "cpp": "#include <iostream>\nint main(){long long a,b;if(std::cin>>a>>b)std::cout<<a+b<<'\\n';}",
+    "tests": [
+      [
+        "3 4",
+        "7"
+      ]
+    ],
+    "note": "Chỉ đúng nếu input là hai số nguyên và tổng biểu diễn được bằng long long.",
+    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "practice": true
   }
 };
