@@ -1,0 +1,20 @@
+name: Verify PUOJ examples
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - puoj-solutions.js
+      - tests/verify_puoj.py
+      - .github/workflows/verify-puoj.yml
+permissions:
+  contents: read
+jobs:
+  compile-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile and run C/C++ examples
+        run: python3 tests/verify_puoj.py
