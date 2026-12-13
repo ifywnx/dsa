@@ -638,202 +638,210 @@ window.PUOJ_SOLUTIONS={
     "status": "Tham khảo, chưa nộp PUOJ"
   },
   "div": {
-    "desc": "Bài luyện: chia hai số. Chưa biết PUOJ yêu cầu thương nguyên, thực, làm tròn hay chia số lớn.",
+    "desc": "Giả định: nhập hai số nguyên a,b, b khác 0; in thương nguyên.",
     "pseudo": "Kiểm tra mẫu và giới hạn trước; nếu yêu cầu thương nguyên thì a/b, nếu thương thực thì ép kiểu.",
-    "code": "long long quotient(long long a,long long b){return a/b;}\ndouble quotientReal(double a,double b){return a/b;}",
-    "cpp": "long long quotient(long long a,long long b){return a/b;}\ndouble quotientReal(double a,double b){return a/b;}",
+    "code": "#include <stdio.h>\nint main(void) {\n    long long a,b;\n    if(scanf(\"%lld%lld\",&a,&b)==2 && b!=0) printf(\"%lld\\n\",a/b);\n    return 0;\n}",
+    "cpp": "#include <cstdio>\nint main() {\n    long long a,b;\n    if(scanf(\"%lld%lld\",&a,&b)==2 && b!=0) printf(\"%lld\\n\",a/b);\n    return 0;\n}",
     "tests": [
       [
-        "a=7, b=2",
-        "Thương nguyên 3; thương thực 3.5"
+        "7 2",
+        "3"
       ]
     ],
-    "note": "Điều kiện b khác 0; với phép chia nguyên, thương phải biểu diễn được. Chưa biết đề yêu cầu cách nào.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "iou": {
-    "desc": "Bài luyện giả định: tính IoU của hai hình chữ nhật song song trục, với tọa độ đã chuẩn hóa.",
+    "desc": "Giả định: nhập 8 tọa độ hai hình chữ nhật chuẩn hóa; in IoU với 6 chữ số thập phân.",
     "pseudo": "Tính giao bằng min cạnh phải - max cạnh trái; diện tích hợp = tổng diện tích - giao.",
-    "code": "double min2(double a,double b){return a<b?a:b;}\ndouble max2(double a,double b){return a>b?a:b;}\ndouble iou(double x1,double y1,double x2,double y2,double X1,double Y1,double X2,double Y2){\n double w=max2(0,min2(x2,X2)-max2(x1,X1));\n double h=max2(0,min2(y2,Y2)-max2(y1,Y1));\n double inter=w*h, uni=(x2-x1)*(y2-y1)+(X2-X1)*(Y2-Y1)-inter;\n return uni>0?inter/uni:0;\n}",
-    "cpp": "double iou(double x1,double y1,double x2,double y2,double X1,double Y1,double X2,double Y2){\n auto mn=[](double a,double b){return a<b?a:b;};\n auto mx=[](double a,double b){return a>b?a:b;};\n double w=mx(0,mn(x2,X2)-mx(x1,X1));\n double h=mx(0,mn(y2,Y2)-mx(y1,Y1));\n double inter=w*h, uni=(x2-x1)*(y2-y1)+(X2-X1)*(Y2-Y1)-inter;\n return uni>0?inter/uni:0;\n}",
+    "code": "#include <stdio.h>\ndouble min2(double a,double b){return a<b?a:b;}\ndouble max2(double a,double b){return a>b?a:b;}\nint main(void){\n    double x1,y1,x2,y2,X1,Y1,X2,Y2;\n    if(scanf(\"%lf%lf%lf%lf%lf%lf%lf%lf\",&x1,&y1,&x2,&y2,&X1,&Y1,&X2,&Y2)!=8)return 0;\n    double w=max2(0,min2(x2,X2)-max2(x1,X1));\n    double h=max2(0,min2(y2,Y2)-max2(y1,Y1));\n    double inter=w*h,uni=(x2-x1)*(y2-y1)+(X2-X1)*(Y2-Y1)-inter;\n    printf(\"%.6f\\n\",uni>0?inter/uni:0);\n    return 0;\n}",
+    "cpp": "#include <cstdio>\ndouble min2(double a,double b){return a<b?a:b;}\ndouble max2(double a,double b){return a>b?a:b;}\nint main(){\n    double x1,y1,x2,y2,X1,Y1,X2,Y2;\n    if(scanf(\"%lf%lf%lf%lf%lf%lf%lf%lf\",&x1,&y1,&x2,&y2,&X1,&Y1,&X2,&Y2)!=8)return 0;\n    double w=max2(0,min2(x2,X2)-max2(x1,X1));\n    double h=max2(0,min2(y2,Y2)-max2(y1,Y1));\n    double inter=w*h,uni=(x2-x1)*(y2-y1)+(X2-X1)*(Y2-Y1)-inter;\n    printf(\"%.6f\\n\",uni>0?inter/uni:0);\n    return 0;\n}",
     "tests": [
       [
-        "Hình (0,0,2,2) và (1,1,3,3)",
-        "1/7 ≈ 0.142857"
+        "0 0 2 2 0 0 2 2",
+        "1.000000"
       ]
     ],
-    "note": "Chưa xác định hình dạng, giới hạn, định dạng hoặc quy tắc IoU của đề N gốc.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "tri": {
-    "desc": "Bài luyện kiểm tra điều kiện tam giác; đề 'Lại là tam giác' có thể yêu cầu phân loại hoặc tính thêm.",
+    "desc": "Giả định: nhập ba cạnh nguyên dương; in YES nếu là tam giác, NO nếu không.",
     "pseudo": "Kiểm tra cạnh dương, tổng hai cạnh lớn hơn cạnh còn lại.",
-    "code": "int isTriangle(long long a,long long b,long long c){\n return a>0&&b>0&&c>0&&a+b>c&&a+c>b&&b+c>a;\n}",
-    "cpp": "bool isTriangle(long long a,long long b,long long c){\n return a>0&&b>0&&c>0&&a+b>c&&a+c>b&&b+c>a;\n}",
+    "code": "#include <stdio.h>\nint main(void){\n    long long a,b,c,t;\n    if(scanf(\"%lld%lld%lld\",&a,&b,&c)!=3)return 0;\n    if(a>b){t=a;a=b;b=t;}if(b>c){t=b;b=c;c=t;}if(a>b){t=a;a=b;b=t;}\n    puts(a>0 && a>c-b?\"YES\":\"NO\");\n    return 0;\n}",
+    "cpp": "#include <cstdio>\nint main(){\n    long long a,b,c,t;\n    if(scanf(\"%lld%lld%lld\",&a,&b,&c)!=3)return 0;\n    if(a>b){t=a;a=b;b=t;}if(b>c){t=b;b=c;c=t;}if(a>b){t=a;a=b;b=t;}\n    puts(a>0 && a>c-b?\"YES\":\"NO\");\n    return 0;\n}",
     "tests": [
       [
-        "2 3 4",
-        "true"
+        "3 4 5",
+        "YES"
       ],
       [
         "1 2 3",
-        "false"
+        "NO"
       ]
     ],
-    "note": "Giả sử tổng các cạnh không vượt long long. Chưa biết I/O đề.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "djb": {
-    "desc": "Bài luyện DJB2 và va chạm. Chưa xác nhận kích thước bảng, độ rộng hash hay phương pháp xử lý của đề.",
+    "desc": "Giả định: nhập một dòng, in hash DJB2 32-bit; chưa xác minh yêu cầu bảng băm của đề.",
     "pseudo": "Bắt đầu h=5381; mỗi byte cập nhật h=h*33+c; ánh xạ h%m; nếu bận thì dò theo quy tắc đề.",
-    "code": "#include <stdint.h>\nuint32_t djb2(const char*s){uint32_t h=5381;while(*s)h=h*33+(unsigned char)*s++;return h;}\nint probe(int used[],int m,uint32_t h){for(int k=0;k<m;k++){int i=(int)(((uint64_t)h+k)%m);if(!used[i])return i;}return -1;}",
-    "cpp": "#include <cstdint>\nstd::uint32_t djb2(const char*s){std::uint32_t h=5381;while(*s)h=h*33+static_cast<unsigned char>(*s++);return h;}\nint probe(const bool used[],int m,std::uint32_t h){for(int k=0;k<m;k++){int i=(static_cast<std::uint64_t>(h)+k)%m;if(!used[i])return i;}return -1;}",
+    "code": "#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\nint main(void){\n    uint32_t h=5381;\n    int c;\n    while((c=getchar())!=EOF && c!='\\n' && c!='\\r') h=h*33u+(unsigned char)c;\n    printf(\"%\" PRIu32 \"\\n\",h);\n    return 0;\n}",
+    "cpp": "#include <cstdio>\n#include <stdint.h>\n#include <inttypes.h>\nint main(){\n    uint32_t h=5381;\n    int c;\n    while((c=getchar())!=EOF && c!='\\n' && c!='\\r') h=h*33u+(unsigned char)c;\n    printf(\"%\" PRIu32 \"\\n\",h);\n    return 0;\n}",
     "tests": [
       [
-        "djb2(\"a\")",
+        "a",
         "177670"
       ]
     ],
-    "note": "Minh họa hash 32-bit và dò tuyến tính, không khẳng định đề yêu cầu cách này.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "rev": {
-    "desc": "Bài luyện đảo mảng tại chỗ.",
+    "desc": "Giả định: nhập n rồi n số nguyên; in dãy đảo ngược.",
     "pseudo": "Hai chỉ số l=0,r=n-1; đổi chỗ, tiến l và lùi r.",
-    "code": "void reverseArray(int a[],int n){for(int l=0,r=n-1;l<r;l++,r--){int t=a[l];a[l]=a[r];a[r]=t;}}",
-    "cpp": "void reverseArray(int a[],int n){for(int l=0,r=n-1;l<r;++l,--r){int t=a[l];a[l]=a[r];a[r]=t;}}",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 0) return 0;\n    int *a = (int*)malloc((size_t)n * sizeof *a);\n    if (n && !a) return 1;\n    for (int i=0; i<n; i++) scanf(\"%d\", &a[i]);\n    for (int i=0; i<n/2; i++) {\n        int t=a[i]; a[i]=a[n-1-i]; a[n-1-i]=t;\n    }\n    for (int i=0; i<n; i++) printf(\"%s%d\", i?\" \":\"\", a[i]);\n    puts(\"\");\n    free(a);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n;\n    if (!(cin >> n) || n < 0) return 0;\n    int* a = new int[n];\n    for (int i=0; i<n; i++) cin >> a[i];\n    for (int i=0; i<n/2; i++) {\n        int t=a[i]; a[i]=a[n-1-i]; a[n-1-i]=t;\n    }\n    for (int i=0; i<n; i++) {\n        if (i) cout << ' ';\n        cout << a[i];\n    }\n    cout << '\\n';\n    delete[] a;\n    return 0;\n}",
     "tests": [
       [
-        "[2,6,7,9]",
-        "[9,7,6,2]"
+        "5\n1 2 3 4 5",
+        "5 4 3 2 1"
+      ],
+      [
+        "1\n9",
+        "9"
       ]
     ],
-    "note": "O(n). Chưa xác minh I/O bài 325.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "ins": {
-    "desc": "Bài luyện chèn một giá trị vào mảng.",
+    "desc": "Giả định: nhập n, vị trí v (từ 1), giá trị x, rồi n phần tử; in mảng sau chèn.",
     "pseudo": "Dịch phải từ n-1 về pos, gán x, tăng n.",
-    "code": "void insert(int a[],int *n,int pos,int x){for(int i=*n-1;i>=pos;i--)a[i+1]=a[i];a[pos]=x;(*n)++;}",
-    "cpp": "void insert(int a[],int &n,int pos,int x){for(int i=n-1;i>=pos;--i)a[i+1]=a[i];a[pos]=x;++n;}",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n,v,x;\n    if (scanf(\"%d%d%d\",&n,&v,&x)!=3 || n<0 || v<1 || v>n+1) return 0;\n    int *a=(int*)malloc(((size_t)n+1)*sizeof *a);\n    if (!a) return 1;\n    for(int i=0;i<n;i++) scanf(\"%d\",&a[i]);\n    int pos=v-1;\n    for(int i=n;i>pos;i--) a[i]=a[i-1];\n    a[pos]=x;\n    n++;\n    for(int i=0;i<n;i++) printf(\"%s%d\",i?\" \":\"\",a[i]);\n    puts(\"\");\n    free(a);\n    return 0;\n}",
+    "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n,v,x;\n    if (!(cin >> n >> v >> x) || n<0 || v<1 || v>n+1) return 0;\n    int* a=new int[n+1];\n    for(int i=0;i<n;i++) cin >> a[i];\n    int pos=v-1;\n    for(int i=n;i>pos;i--) a[i]=a[i-1];\n    a[pos]=x;\n    n++;\n    for(int i=0;i<n;i++) {\n        if(i) cout << ' ';\n        cout << a[i];\n    }\n    cout << '\\n';\n    delete[] a;\n    return 0;\n}",
     "tests": [
       [
-        "a=[4,8,2,6], pos=1, x=7",
-        "[4,7,8,2,6]"
+        "4 2 7\n1 2 3 4",
+        "1 7 2 3 4"
+      ],
+      [
+        "0 1 8",
+        "8"
       ]
     ],
-    "note": "Hàm dùng pos 0-based và giả sử còn dung lượng. Chưa xác minh đề 436 dùng chỉ số nào.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "minmax": {
-    "desc": "Bài luyện tìm min/max trong DSLK đơn.",
+    "desc": "Giả định: nhập n rồi n số; tạo DSLK đơn, in min và max nếu không rỗng.",
     "pseudo": "Lấy data đầu làm min/max; duyệt next, cập nhật cả hai.",
-    "code": "typedef struct Node{int data;struct Node*next;}Node;\nint minmax(Node*h,int*mn,int*mx){if(!h)return 0;*mn=*mx=h->data;for(Node*p=h->next;p;p=p->next){if(p->data<*mn)*mn=p->data;if(p->data>*mx)*mx=p->data;}return 1;}",
-    "cpp": "struct Node{int data;Node*next;};\nbool minmax(Node*h,int&mn,int&mx){if(!h)return false;mn=mx=h->data;for(Node*p=h->next;p;p=p->next){if(p->data<mn)mn=p->data;if(p->data>mx)mx=p->data;}return true;}",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {int data; struct Node *next;} Node;\nNode *create(int x){\n    Node *p=(Node*)malloc(sizeof *p); if(!p)exit(1);\n    p->data=x; p->next=NULL; return p;\n}\nint main(void){\n    int n,x;\n    Node *head=NULL,*tail=NULL;\n    if(scanf(\"%d\",&n)!=1 || n<0)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        Node *p=create(x);\n        if(!head)head=p;else tail->next=p;tail=p;\n        \n    }\n    if(head){\n        int mn=head->data,mx=mn;\n        for(Node *p=head;p;p=p->next){\n            if(p->data<mn)mn=p->data;\n            if(p->data>mx)mx=p->data;\n        }\n        printf(\"%d %d\\n\",mn,mx);\n    }\n    while(head){Node *p=head;head=head->next;free(p);}\n    return 0;\n}",
+    "cpp": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {int data; struct Node *next;} Node;\nNode *create(int x){\n    Node *p=new Node;\n    p->data=x; p->next=NULL; return p;\n}\nint main(){\n    int n,x;\n    Node *head=NULL,*tail=NULL;\n    if(scanf(\"%d\",&n)!=1 || n<0)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        Node *p=create(x);\n        if(!head)head=p;else tail->next=p;tail=p;\n        \n    }\n    if(head){\n        int mn=head->data,mx=mn;\n        for(Node *p=head;p;p=p->next){\n            if(p->data<mn)mn=p->data;\n            if(p->data>mx)mx=p->data;\n        }\n        printf(\"%d %d\\n\",mn,mx);\n    }\n    while(head){Node *p=head;head=head->next;delete p;}\n    return 0;\n}",
     "tests": [
       [
-        "4 → 3 → 8",
-        "min=3, max=8"
+        "4\n3 -1 7 2",
+        "-1 7"
       ]
     ],
-    "note": "Khung hàm và quy tắc rỗng của bài 488 chưa đọc được.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "max": {
-    "desc": "Bài luyện tìm giá trị lớn nhất của mảng.",
+    "desc": "Giả định: nhập n>0 rồi n số nguyên, in giá trị lớn nhất.",
     "pseudo": "Khởi tạo max bằng a[0]; duyệt phần còn lại.",
-    "code": "int arrayMax(const int a[],int n){int m=a[0];for(int i=1;i<n;i++)if(a[i]>m)m=a[i];return m;}",
-    "cpp": "int arrayMax(const int a[],int n){int m=a[0];for(int i=1;i<n;++i)if(a[i]>m)m=a[i];return m;}",
+    "code": "#include <stdio.h>\nint main(void){\n    int n,x,m;\n    if(scanf(\"%d%d\",&n,&m)!=2||n<=0)return 0;\n    for(int i=1;i<n;i++){scanf(\"%d\",&x);if(x>m)m=x;}\n    printf(\"%d\\n\",m);\n    return 0;\n}",
+    "cpp": "#include <cstdio>\nint main(){\n    int n,x,m;\n    if(scanf(\"%d%d\",&n,&m)!=2||n<=0)return 0;\n    for(int i=1;i<n;i++){scanf(\"%d\",&x);if(x>m)m=x;}\n    printf(\"%d\\n\",m);\n    return 0;\n}",
     "tests": [
       [
-        "[-5,-2,-8]",
+        "4\n-7 -2 -8 -4",
         "-2"
       ]
     ],
-    "note": "Giả sử n>0; chưa xác minh input/output bài 164.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "even": {
-    "desc": "Bài luyện lọc số chẵn.",
+    "desc": "Giả định: nhập n rồi n số nguyên; in các số chẵn theo thứ tự ban đầu.",
     "pseudo": "Duyệt; nếu a[i]%2==0 thì in.",
-    "code": "#include <stdio.h>\nvoid printEven(const int a[],int n){int first=1;for(int i=0;i<n;i++)if(a[i]%2==0){printf(\"%s%d\",first?\"\":\" \",a[i]);first=0;}puts(\"\");}",
-    "cpp": "#include <iostream>\nvoid printEven(const int a[],int n){bool first=true;for(int i=0;i<n;++i)if(a[i]%2==0){if(!first)std::cout<<' ';std::cout<<a[i];first=false;}std::cout<<'\\n';}",
+    "code": "#include <stdio.h>\nint main(void){\n    int n,x,first=1;\n    if(scanf(\"%d\",&n)!=1)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        if(x%2==0){printf(\"%s%d\",first?\"\":\" \",x);first=0;}\n    }\n    puts(\"\");\n    return 0;\n}",
+    "cpp": "#include <cstdio>\nint main(){\n    int n,x,first=1;\n    if(scanf(\"%d\",&n)!=1)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        if(x%2==0){printf(\"%s%d\",first?\"\":\" \",x);first=0;}\n    }\n    puts(\"\");\n    return 0;\n}",
     "tests": [
       [
-        "[1,2,3,0,4]",
-        "2 0 4"
+        "5\n1 2 3 4 0",
+        "2 4 0"
       ]
     ],
-    "note": "Chưa xác định đề yêu cầu thêm số lượng hay quy ước khi không có số chẵn.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "rh": {
-    "desc": "Bài luyện thêm đầu DSLK vòng, có tail.",
+    "desc": "Giả định: nhập n rồi n số; lần lượt thêm đầu danh sách vòng, in một vòng.",
     "pseudo": "Nếu rỗng node tự trỏ; nếu không p.next=head; head=p; tail.next=head.",
-    "code": "#include <stdlib.h>\ntypedef struct Node{int data;struct Node*next;}Node;\nvoid pushHead(Node**h,Node**t,int x){Node*p=malloc(sizeof *p);if(!p)exit(1);p->data=x;if(!*h){*h=*t=p;p->next=p;}else{p->next=*h;*h=p;(*t)->next=*h;}}",
-    "cpp": "struct Node{int data;Node*next;};\nvoid pushHead(Node*&h,Node*&t,int x){Node*p=new Node{x,nullptr};if(!h){h=t=p;p->next=p;}else{p->next=h;h=p;t->next=h;}}",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {int data; struct Node *next;} Node;\nNode *create(int x){\n    Node *p=(Node*)malloc(sizeof *p); if(!p)exit(1);\n    p->data=x; p->next=NULL; return p;\n}\nint main(void){\n    int n,x;\n    Node *head=NULL,*tail=NULL;\n    if(scanf(\"%d\",&n)!=1 || n<0)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        Node *p=create(x);\n        p->next=head; head=p; if(!tail)tail=p;\n        tail->next=head;\n    }\n    if(tail)tail->next=NULL;\n    for(Node *p=head;p;p=p->next)printf(\"%s%d\",p==head?\"\":\" \",p->data);\n    puts(\"\");\n    while(head){Node *p=head;head=head->next;free(p);}\n    return 0;\n}",
+    "cpp": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {int data; struct Node *next;} Node;\nNode *create(int x){\n    Node *p=new Node;\n    p->data=x; p->next=NULL; return p;\n}\nint main(){\n    int n,x;\n    Node *head=NULL,*tail=NULL;\n    if(scanf(\"%d\",&n)!=1 || n<0)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        Node *p=create(x);\n        p->next=head; head=p; if(!tail)tail=p;\n        tail->next=head;\n    }\n    if(tail)tail->next=NULL;\n    for(Node *p=head;p;p=p->next)printf(\"%s%d\",p==head?\"\":\" \",p->data);\n    puts(\"\");\n    while(head){Node *p=head;head=head->next;delete p;}\n    return 0;\n}",
     "tests": [
       [
-        "4 → 3 → quay lại 4; thêm 7",
-        "7 → 4 → 3 → quay lại 7"
+        "3\n1 2 3",
+        "3 2 1"
       ]
     ],
-    "note": "O(1) với tail. Chưa xác minh I/O ll04.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "kidhead": {
-    "desc": "Bài luyện thêm đầu DSLK đơn kiểu hoàn thiện hàm.",
+    "desc": "Giả định: nhập n rồi n số; thêm đầu DSLK đơn, in danh sách.",
     "pseudo": "Tạo node; nối với head cũ; cập nhật head.",
-    "code": "#include <stdlib.h>\ntypedef struct Node{int data;struct Node*next;}Node;\nvoid pushHead(Node**head,int x){Node*p=malloc(sizeof *p);if(!p)exit(1);p->data=x;p->next=*head;*head=p;}",
-    "cpp": "struct Node{int data;Node*next;};\nvoid pushHead(Node*&head,int x){head=new Node{x,head};}",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {int data; struct Node *next;} Node;\nNode *create(int x){\n    Node *p=(Node*)malloc(sizeof *p); if(!p)exit(1);\n    p->data=x; p->next=NULL; return p;\n}\nint main(void){\n    int n,x;\n    Node *head=NULL,*tail=NULL;\n    if(scanf(\"%d\",&n)!=1 || n<0)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        Node *p=create(x);\n        p->next=head; head=p; if(!tail)tail=p;\n        \n    }\n    \n    for(Node *p=head;p;p=p->next)printf(\"%s%d\",p==head?\"\":\" \",p->data);\n    puts(\"\");\n    while(head){Node *p=head;head=head->next;free(p);}\n    return 0;\n}",
+    "cpp": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {int data; struct Node *next;} Node;\nNode *create(int x){\n    Node *p=new Node;\n    p->data=x; p->next=NULL; return p;\n}\nint main(){\n    int n,x;\n    Node *head=NULL,*tail=NULL;\n    if(scanf(\"%d\",&n)!=1 || n<0)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        Node *p=create(x);\n        p->next=head; head=p; if(!tail)tail=p;\n        \n    }\n    \n    for(Node *p=head;p;p=p->next)printf(\"%s%d\",p==head?\"\":\" \",p->data);\n    puts(\"\");\n    while(head){Node *p=head;head=head->next;delete p;}\n    return 0;\n}",
     "tests": [
       [
-        "4 → 3; thêm 7",
-        "7 → 4 → 3"
+        "3\n1 2 3",
+        "3 2 1"
       ]
     ],
-    "note": "Tên struct/hàm chỉ minh họa, chưa đọc được khung bài 479.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "kidring": {
-    "desc": "Bài luyện xóa đầu danh sách vòng đơn có tail.",
+    "desc": "Giả định: nhập n rồi n số theo thứ tự; xóa đầu danh sách vòng một lần rồi in.",
     "pseudo": "Rỗng: dừng; một node: đặt cả head,tail rỗng; còn nhiều: đổi head và nối tail; giải phóng.",
-    "code": "#include <stdlib.h>\ntypedef struct Node{int data;struct Node*next;}Node;\nvoid popHead(Node**h,Node**t){if(!*h)return;Node*p=*h;if(*h==*t)*h=*t=NULL;else{*h=p->next;(*t)->next=*h;}free(p);}",
-    "cpp": "struct Node{int data;Node*next;};\nvoid popHead(Node*&h,Node*&t){if(!h)return;Node*p=h;if(h==t)h=t=nullptr;else{h=p->next;t->next=h;}delete p;}",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {int data; struct Node *next;} Node;\nNode *create(int x){\n    Node *p=(Node*)malloc(sizeof *p); if(!p)exit(1);\n    p->data=x; p->next=NULL; return p;\n}\nint main(void){\n    int n,x;\n    Node *head=NULL,*tail=NULL;\n    if(scanf(\"%d\",&n)!=1 || n<0)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        Node *p=create(x);\n        if(!head)head=p;else tail->next=p;tail=p;\n        tail->next=head;\n    }\n    if(head){\n        Node *p=head;\n        if(head==tail)head=tail=NULL;\n        else {head=head->next;tail->next=head;}\n        free(p);\n    }\n    if(tail)tail->next=NULL;\n    for(Node *p=head;p;p=p->next)printf(\"%s%d\",p==head?\"\":\" \",p->data);\n    puts(\"\");\n    while(head){Node *p=head;head=head->next;free(p);}\n    return 0;\n}",
+    "cpp": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {int data; struct Node *next;} Node;\nNode *create(int x){\n    Node *p=new Node;\n    p->data=x; p->next=NULL; return p;\n}\nint main(){\n    int n,x;\n    Node *head=NULL,*tail=NULL;\n    if(scanf(\"%d\",&n)!=1 || n<0)return 0;\n    for(int i=0;i<n;i++){\n        scanf(\"%d\",&x);\n        Node *p=create(x);\n        if(!head)head=p;else tail->next=p;tail=p;\n        tail->next=head;\n    }\n    if(head){\n        Node *p=head;\n        if(head==tail)head=tail=NULL;\n        else {head=head->next;tail->next=head;}\n        delete p;\n    }\n    if(tail)tail->next=NULL;\n    for(Node *p=head;p;p=p->next)printf(\"%s%d\",p==head?\"\":\" \",p->data);\n    puts(\"\");\n    while(head){Node *p=head;head=head->next;delete p;}\n    return 0;\n}",
     "tests": [
       [
-        "4 → 3 → 8 → quay lại 4",
-        "3 → 8 → quay lại 3"
+        "3\n1 2 3",
+        "2 3"
       ]
     ],
-    "note": "Chưa xác minh khung hàm bài 497; có thể đề chỉ cung cấp head.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "sumarr": {
-    "desc": "Bài luyện tính tổng mảng dạng function only.",
+    "desc": "Giả định: nhập n rồi n số nguyên; in tổng. Nếu đề có khung hàm, chỉ dùng phần hàm phù hợp.",
     "pseudo": "Duyệt cộng từng phần tử vào biến long long.",
-    "code": "long long sumArray(const int a[],int n){long long sum=0;for(int i=0;i<n;i++)sum+=a[i];return sum;}",
-    "cpp": "long long sumArray(const int a[],int n){long long sum=0;for(int i=0;i<n;++i)sum+=a[i];return sum;}",
+    "code": "#include <stdio.h>\nint main(void){\n    int n; long long x,sum=0;\n    if(scanf(\"%d\",&n)!=1)return 0;\n    for(int i=0;i<n;i++){scanf(\"%lld\",&x);sum+=x;}\n    printf(\"%lld\\n\",sum);\n    return 0;\n}",
+    "cpp": "#include <cstdio>\nint main(){\n    int n; long long x,sum=0;\n    if(scanf(\"%d\",&n)!=1)return 0;\n    for(int i=0;i<n;i++){scanf(\"%lld\",&x);sum+=x;}\n    printf(\"%lld\\n\",sum);\n    return 0;\n}",
     "tests": [
       [
-        "[1,2,3]",
+        "3\n1 2 3",
         "6"
       ]
     ],
-    "note": "Chưa đọc được chữ ký chính xác; không tự đổi tên hoặc kiểu trả về khi nộp.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "note": "Kiểm tra định dạng nhập/xuất và khung hàm đề PUOJ trước khi nộp.",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "aplus": {
@@ -848,7 +856,7 @@ window.PUOJ_SOLUTIONS={
       ]
     ],
     "note": "Chỉ đúng nếu input là hai số nguyên và tổng biểu diễn được bằng long long.",
-    "status": "Bài luyện bổ sung – chưa đọc được đề gốc",
+    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   }
 };
