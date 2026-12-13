@@ -227,9 +227,9 @@ window.PUOJ_BANK = {
     },
     {
       "id": "ins",
-      "no": null,
+      "no": 436,
       "title": "Thêm một phần tử vào mảng",
-      "slug": null,
+      "slug": "list_04",
       "topic": "Mảng",
       "visual": "insert",
       "hint": "Dịch phải từ cuối tới vị trí chèn, kiểm tra chỉ số đề."
@@ -1038,6 +1038,33 @@ window.PUOJ_BANK = {
         [
           "belt",
           3
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TH1 · N03.TH1",
+      "date": "09/09/2026",
+      "items": [
+        [
+          "sum",
+          2
+        ],
+        [
+          "rev",
+          2
+        ],
+        [
+          "cnt",
+          2
+        ],
+        [
+          "del",
+          2
+        ],
+        [
+          "ins",
+          2
         ]
       ]
     }
