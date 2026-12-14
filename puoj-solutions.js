@@ -2,7 +2,7 @@ window.PUOJ_SOLUTIONS={
   "sum": {
     "desc": "Đọc A, B, in tổng. Mỗi số thuộc miền int 32-bit.",
     "pseudo": "Đọc A,B → in A+B",
-    "code": "#include <stdio.h> // Thư viện nhập scanf và xuất printf trong C.\n\nint main(void) { // Hàm main là nơi chương trình bắt đầu chạy.\n    long long a, b; // Khai báo hai số nguyên lớn để tránh tràn khi tính tổng.\n    scanf(\"%lld%lld\", &a, &b); // Đọc dữ liệu từ đầu vào vào a, b.\n    printf(\"%lld\\n\", a + b); // Tính tổng a+b và in kết quả.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
+    "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    long long a, b; // Hai số nguyên.\n    scanf(\"%lld%lld\", &a, &b); // Nhập a và b.\n    printf(\"%lld\", a + b); // In tổng.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "tests": [
       [
         "3\n4",
@@ -13,15 +13,15 @@ window.PUOJ_SOLUTIONS={
         "4294967294"
       ]
     ],
-    "note": "O(1) thời gian và bộ nhớ. long long tránh tràn số khi cộng hai số int. Đề gốc xác nhận miền int 32-bit, tổng cần long long.",
-    "cpp": "#include <iostream> // Thư viện nhập cin và xuất cout trong C++.\n\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Hàm main là nơi chương trình bắt đầu chạy.\n    long long a, b; // Khai báo hai số nguyên lớn để tránh tràn khi tính tổng.\n    cin >> a >> b; // Đọc từ đầu vào, lưu lần lượt vào a, b.\n    cout << a + b << \"\\n\"; // Tính tổng a+b và in kết quả.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
+    "note": "O(1). long long đủ chứa tổng hai số int.",
+    "cpp": "#include <iostream> // Thư viện nhập xuất.\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Bắt đầu chương trình.\n    long long a, b; // Hai số nguyên.\n    cin >> a >> b; // Nhập a và b.\n    cout << a + b; // In tổng.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "status": "Tham khảo, chưa nộp PUOJ",
     "source": "https://puoj.phenikaa-uni.edu.vn/problem/beginner_001"
   },
   "del": {
     "desc": "Đọc n, v và n phần tử; xóa phần tử thứ v (1-based).",
     "pseudo": "pos=v−1; dịch A[i+1] sang A[i] từ pos; giảm n; in.",
-    "code": "#include <stdio.h> // Thư viện nhập scanf và xuất printf trong C.\n\nint main(void) { // Hàm main là nơi chương trình bắt đầu chạy.\n    int n, v; // n là số phần tử, v là vị trí cần xóa.\n    static int a[100005]; // Khai báo mảng đủ lớn theo giới hạn bài, tránh cấp trên stack.\n    scanf(\"%d%d\", &n, &v); // Đọc dữ liệu từ đầu vào vào n, v.\n    for (int i = 0; i < n; i++) // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        scanf(\"%d\", &a[i]); // Đọc dữ liệu từ đầu vào vào a[i].\n    for (int i = v - 1; i < n - 1; i++) // Duyệt từ vị trí cần xóa đến áp cuối để dịch trái.\n        a[i] = a[i + 1]; // Dịch phần tử bên phải sang trái một ô.\n    n--; // Giảm số phần tử hợp lệ của mảng đi 1.\n    for (int i = 0; i < n; i++) { // In từng phần tử.\n        if (i > 0) { // Giữa hai số cần dấu cách.\n            printf(\" \"); // In dấu cách.\n        } // Kết thúc if.\n        printf(\"%d\", a[i]); // In phần tử.\n    } // Kết thúc vòng lặp.\n    puts(\"\"); // Xuống dòng sau khi in kết quả.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
+    "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    int n, v, a[100005]; // Khai báo mảng và biến.\n    scanf(\"%d%d\", &n, &v); // Nhập n và vị trí xóa.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        scanf(\"%d\", &a[i]); // Nhập a[i].\n\n    for (int i = v - 1; i < n - 1; i++) // Duyệt từ vị trí xóa.\n        a[i] = a[i + 1]; // Dịch trái một ô.\n\n    n--; // Giảm số phần tử.\n\n    for (int i = 0; i < n; i++) // Duyệt mảng kết quả.\n        printf(\"%d \", a[i]); // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "tests": [
       [
         "5 2\n1 2 3 4 5",
@@ -32,14 +32,14 @@ window.PUOJ_SOLUTIONS={
         ""
       ]
     ],
-    "note": "O(n) thời gian, O(1) bộ nhớ phụ ngoài mảng. Dịch trái từ vị trí v-1; không truy cập a[n]. Bản C++ dùng cin/cout cơ bản; chưa đo giới hạn thời gian PUOJ.",
-    "cpp": "#include <iostream> // Thư viện nhập cin và xuất cout trong C++.\n\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Hàm main là nơi chương trình bắt đầu chạy.\n    int n, v; // n là số phần tử, v là vị trí cần xóa.\n    static int a[100005]; // Khai báo mảng đủ lớn theo giới hạn bài, tránh cấp trên stack.\n    cin >> n >> v; // Đọc từ đầu vào, lưu lần lượt vào n, v.\n    for (int i = 0; i < n; i++) // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        cin >> a[i]; // Đọc từ đầu vào, lưu lần lượt vào a[i].\n    for (int i = v - 1; i < n - 1; i++) // Duyệt từ vị trí cần xóa đến áp cuối để dịch trái.\n        a[i] = a[i + 1]; // Dịch phần tử bên phải sang trái một ô.\n    n--; // Giảm số phần tử hợp lệ của mảng đi 1.\n    for (int i = 0; i < n; i++) { // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        if (i > 0) { // Chỉ in khoảng trắng từ phần tử thứ hai.\n            cout << ' '; // In dấu cách để phân tách hai giá trị.\n        } // Kết thúc khối.\n        cout << a[i]; // In phần tử hiện tại theo đúng thứ tự.\n    } // Kết thúc khối.\n    cout << '\\n'; // Xuống dòng sau khi in kết quả.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
+    "note": "O(n), dùng mảng thường. Dịch trái rồi giảm n.",
+    "cpp": "#include <iostream> // Thư viện nhập xuất.\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Bắt đầu chương trình.\n    int n, v, a[100005]; // Khai báo mảng và biến.\n    cin >> n >> v; // Nhập n và vị trí xóa.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        cin >> a[i]; // Nhập a[i].\n\n    for (int i = v - 1; i < n - 1; i++) // Duyệt từ vị trí xóa.\n        a[i] = a[i + 1]; // Dịch trái một ô.\n\n    n--; // Giảm số phần tử.\n\n    for (int i = 0; i < n; i++) // Duyệt mảng kết quả.\n        cout << a[i] << \" \"; // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "status": "Tham khảo, chưa nộp PUOJ"
   },
   "cnt": {
     "desc": "Đọc n,u; đếm số lần u xuất hiện trong n số.",
     "pseudo": "count=0; đọc từng x; nếu x=u thì tăng count; in.",
-    "code": "#include <stdio.h> // Thư viện nhập scanf và xuất printf trong C.\n\nint main(void) { // Hàm main là nơi chương trình bắt đầu chạy.\n    int n, u, x; // Số phần tử, số cần đếm, số đang đọc.\n    int count = 0; // Số lần xuất hiện.\n    scanf(\"%d%d\", &n, &u); // Đọc dữ liệu từ đầu vào vào n, u.\n    for (int i = 0; i < n; i++) { // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        scanf(\"%d\", &x); // Đọc dữ liệu từ đầu vào vào x.\n        if (x == u) { // Kiểm tra x có bằng giá trị u cần đếm không.\n            count++; // Tăng biến đếm thêm 1.\n        } // Kết thúc khối.\n    } // Kết thúc khối.\n    printf(\"%d\\n\", count); // In tổng số lần hoặc số trường hợp đã đếm được.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
+    "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    int n, u, x, dem = 0; // dem đếm số lần xuất hiện.\n    scanf(\"%d%d\", &n, &u); // Nhập n và u.\n\n    for (int i = 0; i < n; i++) { // Lặp n lần.\n        scanf(\"%d\", &x); // Nhập một số.\n        if (x == u) // Nếu x bằng u.\n            dem++; // Tăng biến đếm.\n    }\n\n    printf(\"%d\", dem); // In số lần xuất hiện.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "tests": [
       [
         "5 2\n2 2 9 3 1",
@@ -50,8 +50,8 @@ window.PUOJ_SOLUTIONS={
         "0"
       ]
     ],
-    "note": "Không cần lưu mảng; O(n) thời gian, O(1) bộ nhớ. Bản C++ dùng cin/cout cơ bản; chưa đo giới hạn thời gian PUOJ.",
-    "cpp": "#include <iostream> // Thư viện nhập cin và xuất cout trong C++.\n\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Hàm main là nơi chương trình bắt đầu chạy.\n    int n, u, x; // Số phần tử, số cần đếm, số đang đọc.\n    int count = 0; // Số lần xuất hiện.\n    cin >> n >> u; // Đọc từ đầu vào, lưu lần lượt vào n, u.\n    for (int i = 0; i < n; i++) { // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        cin >> x; // Đọc từ đầu vào, lưu lần lượt vào x.\n        if (x == u) { // Kiểm tra x có bằng giá trị u cần đếm không.\n            count++; // Tăng biến đếm thêm 1.\n        } // Kết thúc khối.\n    } // Kết thúc khối.\n    cout << count << \"\\n\"; // In tổng số lần hoặc số trường hợp đã đếm được.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
+    "note": "O(n), O(1) bộ nhớ. Đọc và đếm ngay, không cần mảng.",
+    "cpp": "#include <iostream> // Thư viện nhập xuất.\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Bắt đầu chương trình.\n    int n, u, x, dem = 0; // dem đếm số lần xuất hiện.\n    cin >> n >> u; // Nhập n và u.\n\n    for (int i = 0; i < n; i++) { // Lặp n lần.\n        cin >> x; // Nhập một số.\n        if (x == u) // Nếu x bằng u.\n            dem++; // Tăng biến đếm.\n    }\n\n    cout << dem; // In số lần xuất hiện.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "status": "Tham khảo, chưa nộp PUOJ"
   },
   "word": {
@@ -710,8 +710,8 @@ window.PUOJ_SOLUTIONS={
   "rev": {
     "desc": "Giả định: nhập n rồi n số nguyên; in dãy đảo ngược.",
     "pseudo": "Hai chỉ số l=0,r=n-1; đổi chỗ, tiến l và lùi r.",
-    "code": "#include <stdio.h> // Thư viện nhập scanf và xuất printf trong C.\n#include <stdlib.h> // Thư viện cấp phát malloc, giải phóng free và exit.\n\nint main(void) { // Hàm main là nơi chương trình bắt đầu chạy.\n    int n; // Khai báo n lưu số phần tử hoặc kích thước đầu vào.\n    scanf(\"%d\", &n); // Nhập dữ liệu theo đề.\n    int* a = (int*) malloc(n * sizeof(int)); // Cấp phát mảng gồm n ô để lưu dữ liệu.\n    if (n && !a) // Nếu n khác 0 mà không có vùng nhớ thì cấp phát thất bại.\n        return 1; // Kết thúc chương trình với mã lỗi.\n    for (int i = 0; i < n; i++) // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        scanf(\"%d\", &a[i]); // Đọc dữ liệu từ đầu vào vào a[i].\n    for (int i = 0; i < n / 2; i++) { // Chỉ duyệt nửa đầu để đổi chỗ các cặp đối xứng.\n        int temp = a[i]; // Lưu giá trị bên trái.\n        a[i] = a[n - 1 - i]; // Chép phần tử đối xứng cuối mảng vào vị trí i.\n        a[n - 1 - i] = temp; // Đưa giá trị cũ sang bên phải.\n    } // Kết thúc khối.\n    for (int i = 0; i < n; i++) { // In từng phần tử.\n        if (i > 0) { // Giữa hai số cần dấu cách.\n            printf(\" \"); // In dấu cách.\n        } // Kết thúc if.\n        printf(\"%d\", a[i]); // In phần tử.\n    } // Kết thúc vòng lặp.\n    puts(\"\"); // Xuống dòng sau khi in kết quả.\n    free(a); // Giải phóng bộ nhớ.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
-    "cpp": "#include <iostream> // Thư viện nhập cin và xuất cout trong C++.\n\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Hàm main là nơi chương trình bắt đầu chạy.\n    int n; // Khai báo n lưu số phần tử hoặc kích thước đầu vào.\n    cin >> n; // Nhập dữ liệu theo đề.\n    int* a = new int[n]; // Cấp phát mảng gồm n ô để lưu dữ liệu.\n    for (int i = 0; i < n; i++) // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        cin >> a[i]; // Đọc từ đầu vào, lưu lần lượt vào a[i].\n    for (int i = 0; i < n / 2; i++) { // Chỉ duyệt nửa đầu để đổi chỗ các cặp đối xứng.\n        int temp = a[i]; // Lưu giá trị bên trái.\n        a[i] = a[n - 1 - i]; // Chép phần tử đối xứng cuối mảng vào vị trí i.\n        a[n - 1 - i] = temp; // Đưa giá trị cũ sang bên phải.\n    } // Kết thúc khối.\n    for (int i = 0; i < n; i++) { // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        if (i > 0) { // Chỉ in khoảng trắng từ phần tử thứ hai.\n            cout << ' '; // In dấu cách để phân tách hai giá trị.\n        } // Kết thúc khối.\n        cout << a[i]; // In phần tử hiện tại theo đúng thứ tự.\n    } // Kết thúc khối.\n    cout << '\\n'; // Xuống dòng sau khi in kết quả.\n    delete[] a; // Giải phóng bộ nhớ.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
+    "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    int n, a[100005]; // Khai báo mảng và biến.\n    scanf(\"%d\", &n); // Nhập n.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        scanf(\"%d\", &a[i]); // Nhập a[i].\n\n    for (int i = n - 1; i >= 0; i--) // Duyệt từ cuối về đầu.\n        printf(\"%d \", a[i]); // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
+    "cpp": "#include <iostream> // Thư viện nhập xuất.\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Bắt đầu chương trình.\n    int n, a[100005]; // Khai báo mảng và biến.\n    cin >> n; // Nhập n.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        cin >> a[i]; // Nhập a[i].\n\n    for (int i = n - 1; i >= 0; i--) // Duyệt từ cuối về đầu.\n        cout << a[i] << \" \"; // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "tests": [
       [
         "5\n1 2 3 4 5",
@@ -722,15 +722,15 @@ window.PUOJ_SOLUTIONS={
         "9"
       ]
     ],
-    "note": "O(n) thời gian, O(n) bộ nhớ lưu mảng, O(1) bộ nhớ phụ để đảo tại chỗ. Chưa xác minh định dạng đề gốc. Bản C++ dùng cin/cout cơ bản; chưa đo giới hạn thời gian PUOJ.",
+    "note": "O(n), O(n) bộ nhớ lưu mảng. In từ cuối về đầu, không cần đổi chỗ. Chỉ phù hợp nếu đề yêu cầu in dãy đảo ngược; chưa đối chiếu đề gốc.",
     "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
   "ins": {
     "desc": "Giả định: nhập n, vị trí v (từ 1), giá trị x, rồi n phần tử; in mảng sau chèn.",
     "pseudo": "Dịch phải từ n-1 về pos, gán x, tăng n.",
-    "code": "#include <stdio.h> // Thư viện nhập scanf và xuất printf trong C.\n#include <stdlib.h> // Thư viện cấp phát malloc, giải phóng free và exit.\n\nint main(void) { // Hàm main là nơi chương trình bắt đầu chạy.\n    int n, v, x; // n là số phần tử, v là vị trí chèn, x là giá trị mới.\n    scanf(\"%d%d%d\", &n, &v, &x); // Nhập dữ liệu theo đề.\n    int* a = (int*) malloc((n + 1) * sizeof(int)); // Cấp phát n+1 ô, dành một ô cho phần tử mới.\n    if (!a) // Kiểm tra cấp phát mảng có thất bại không.\n        return 1; // Kết thúc chương trình với mã lỗi.\n    for (int i = 0; i < n; i++) // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        scanf(\"%d\", &a[i]); // Đọc dữ liệu từ đầu vào vào a[i].\n    int pos = v - 1; // Đổi vị trí đếm từ 1 thành chỉ số mảng đếm từ 0.\n    for (int i = n; i > pos; i--) // Duyệt từ cuối về vị trí chèn để dịch phải an toàn.\n        a[i] = a[i - 1]; // Dịch phần tử bên trái sang phải một ô.\n    a[pos] = x; // Ghi x vào ô đã dành để chèn.\n    n++; // Tăng số phần tử hợp lệ của mảng thêm 1.\n    for (int i = 0; i < n; i++) { // In từng phần tử.\n        if (i > 0) { // Giữa hai số cần dấu cách.\n            printf(\" \"); // In dấu cách.\n        } // Kết thúc if.\n        printf(\"%d\", a[i]); // In phần tử.\n    } // Kết thúc vòng lặp.\n    puts(\"\"); // Xuống dòng sau khi in kết quả.\n    free(a); // Giải phóng bộ nhớ.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
-    "cpp": "#include <iostream> // Thư viện nhập cin và xuất cout trong C++.\n\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Hàm main là nơi chương trình bắt đầu chạy.\n    int n, v, x; // n là số phần tử, v là vị trí chèn, x là giá trị mới.\n    cin >> n >> v >> x; // Nhập dữ liệu theo đề.\n    int* a = new int[n + 1]; // Cấp phát n+1 ô, dành một ô cho phần tử mới.\n    for (int i = 0; i < n; i++) // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        cin >> a[i]; // Đọc từ đầu vào, lưu lần lượt vào a[i].\n    int pos = v - 1; // Đổi vị trí đếm từ 1 thành chỉ số mảng đếm từ 0.\n    for (int i = n; i > pos; i--) // Duyệt từ cuối về vị trí chèn để dịch phải an toàn.\n        a[i] = a[i - 1]; // Dịch phần tử bên trái sang phải một ô.\n    a[pos] = x; // Ghi x vào ô đã dành để chèn.\n    n++; // Tăng số phần tử hợp lệ của mảng thêm 1.\n    for (int i = 0; i < n; i++) { // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        if (i > 0) { // Chỉ in khoảng trắng từ phần tử thứ hai.\n            cout << ' '; // In dấu cách để phân tách hai giá trị.\n        } // Kết thúc khối.\n        cout << a[i]; // In phần tử hiện tại theo đúng thứ tự.\n    } // Kết thúc khối.\n    cout << '\\n'; // Xuống dòng sau khi in kết quả.\n    delete[] a; // Giải phóng bộ nhớ.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
+    "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    int n, p, v, a[100006]; // Khai báo mảng và biến.\n    scanf(\"%d%d%d\", &n, &p, &v); // Nhập n, vị trí p và giá trị v.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        scanf(\"%d\", &a[i]); // Nhập a[i].\n\n    for (int i = n; i >= p; i--) // Duyệt từ cuối về p.\n        a[i] = a[i - 1]; // Dịch phải một ô.\n\n    a[p - 1] = v; // Ghi giá trị mới.\n    n++; // Tăng số phần tử.\n\n    for (int i = 0; i < n; i++) // Duyệt mảng kết quả.\n        printf(\"%d \", a[i]); // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
+    "cpp": "#include <iostream> // Thư viện nhập xuất.\nusing namespace std; // Dùng cin, cout.\n\nint main() { // Bắt đầu chương trình.\n    int n, p, v, a[100006]; // Khai báo mảng và biến.\n    cin >> n >> p >> v; // Nhập n, vị trí p và giá trị v.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        cin >> a[i]; // Nhập a[i].\n\n    for (int i = n; i >= p; i--) // Duyệt từ cuối về p.\n        a[i] = a[i - 1]; // Dịch phải một ô.\n\n    a[p - 1] = v; // Ghi giá trị mới.\n    n++; // Tăng số phần tử.\n\n    for (int i = 0; i < n; i++) // Duyệt mảng kết quả.\n        cout << a[i] << \" \"; // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "tests": [
       [
         "4 2 7\n1 2 3 4",
@@ -741,7 +741,7 @@ window.PUOJ_SOLUTIONS={
         "8"
       ]
     ],
-    "note": "O(n) thời gian, O(n) bộ nhớ lưu mảng, O(1) bộ nhớ phụ cho dịch phải. Chưa xác minh thứ tự nhập và chỉ số đề gốc. Bản C++ dùng cin/cout cơ bản; chưa đo giới hạn thời gian PUOJ.",
+    "note": "O(n), dùng mảng thường. Dịch phải rồi chèn. Giả định n ≤ 100005, vị trí p từ 1 và thứ tự nhập n p v; chưa đối chiếu đề gốc.",
     "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
