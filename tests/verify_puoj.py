@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 text = (ROOT / "puoj-solutions.js").read_text(encoding="utf-8")
 solutions = json.loads(text[text.index("{"):].strip().removesuffix(";"))
 extras = {
+    "min": [("1\n-5", "-5"), ("4\n9 8 7 6", "6")],
+    "sort3": [("3 3 -1", "-1 3 3"), ("1 2 3", "1 2 3")],
+    "collinear": [("0 0 0 1 0 2", "YES"), ("0 0 1 0 0 1", "NO")],
     "sum": [("2147483647 2147483647\n", "4294967294"), ("-2147483648 -2147483648\n", "-4294967296")],
     "cnt": [("1 7\n7", "1"), ("4 9\n1 2 3 4", "0"), ("4 -2\n-2 -2 -2 -2", "4")],
     "del": [("1 1\n9", ""), ("4 1\n1 2 3 4", "2 3 4"), ("4 4\n1 2 3 4", "1 2 3")],
@@ -57,7 +60,8 @@ jobs = []
 for name, v in solutions.items():
     cases = [(f"saved-{i+1}", *t) for i,t in enumerate(v["tests"])] + [(f"edge-{i+1}",*t) for i,t in enumerate(extras.get(name, []))]
     for lang in ("code", "cpp"):
-        jobs.append((name, lang, v[lang], cases))
+        if v.get(lang):
+            jobs.append((name, lang, v[lang], cases))
 print(f"Checking {len(jobs)} programs, {sum(len(j[3]) for j in jobs)} executions", flush=True)
 for compiler in ("gcc","g++"):
     print(subprocess.check_output([compiler,"--version"], text=True).splitlines()[0], flush=True)
