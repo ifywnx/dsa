@@ -530,6 +530,42 @@ window.PUOJ_BANK = {
       "topic": "Stack – Queue",
       "visual": "",
       "hint": "Push ngoặc mở, pop khi gặp ngoặc đóng tương ứng."
+    },
+    {
+      "id": "min",
+      "title": "Phần tử nhỏ nhất của mảng",
+      "no": "",
+      "slug": "",
+      "topic": "Cơ bản",
+      "visual": "",
+      "hint": "Đề lớp hiện tại; kiểm tra định dạng PUOJ."
+    },
+    {
+      "id": "avg3",
+      "title": "Trung bình cộng ba số",
+      "no": "",
+      "slug": "",
+      "topic": "Cơ bản",
+      "visual": "",
+      "hint": "Đề lớp hiện tại; kiểm tra định dạng PUOJ."
+    },
+    {
+      "id": "sort3",
+      "title": "Sắp xếp ba số",
+      "no": "",
+      "slug": "",
+      "topic": "Cơ bản",
+      "visual": "",
+      "hint": "Đề lớp hiện tại; kiểm tra định dạng PUOJ."
+    },
+    {
+      "id": "collinear",
+      "title": "Ba điểm thẳng hàng",
+      "no": "",
+      "slug": "",
+      "topic": "Cơ bản",
+      "visual": "",
+      "hint": "Đề lớp hiện tại; kiểm tra định dạng PUOJ."
     }
   ],
   "sets": [
@@ -1337,6 +1373,76 @@ window.PUOJ_BANK = {
         ],
         [
           "qquery"
+        ]
+      ]
+    },
+    {
+      "attempt": 5,
+      "name": "TH1",
+      "date": "N01.TH2 · ảnh đề hiện tại",
+      "items": [
+        [
+          "cnt"
+        ],
+        [
+          "del"
+        ],
+        [
+          "ins"
+        ],
+        [
+          "min"
+        ]
+      ]
+    },
+    {
+      "attempt": 5,
+      "name": "TEST1",
+      "date": "N01.TH2 · ảnh đề hiện tại",
+      "items": [
+        [
+          "avg3"
+        ],
+        [
+          "sort3"
+        ],
+        [
+          "collinear"
+        ]
+      ]
+    },
+    {
+      "attempt": 5,
+      "name": "TEST2 · Dự kiến",
+      "date": "Tham khảo kỳ trước · chưa xác nhận",
+      "items": [
+        [
+          "sign"
+        ],
+        [
+          "ins"
+        ],
+        [
+          "cnt"
+        ]
+      ]
+    },
+    {
+      "attempt": 5,
+      "name": "TH2 · Dự kiến",
+      "date": "Tham khảo kỳ trước · chưa xác nhận",
+      "items": [
+        [
+          "del"
+        ],
+        [
+          "head"
+        ],
+        [
+          "tail"
+        ],
+        [
+          "llcommands"
         ]
       ]
     }
