@@ -879,5 +879,43 @@ window.PUOJ_SOLUTIONS={
     "note": "Chỉ đúng nếu input là hai số nguyên và tổng biểu diễn được bằng long long.",
     "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
+  },
+  "sign": {
+    "desc": "Giả định nhập hai số nguyên, in -1, 0 hoặc 1 tương ứng dấu tích.",
+    "pseudo": "Nếu có số 0 in 0; cùng dấu in 1; khác dấu in -1.",
+    "code": "#include <stdio.h>\nint main() {\n    long long a,b;\n    scanf(\"%lld%lld\",&a,&b);\n    if (a==0 || b==0) printf(\"0\");\n    else if ((a>0 && b>0)||(a<0 && b<0)) printf(\"1\");\n    else printf(\"-1\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    long long a,b;\n    cin >> a >> b;\n    if (a==0 || b==0) cout << 0;\n    else if ((a>0 && b>0)||(a<0 && b<0)) cout << 1;\n    else cout << -1;\n    return 0;\n}\n",
+    "tests": [
+      [
+        "-2 3",
+        "-1"
+      ],
+      [
+        "-2 -3",
+        "1"
+      ],
+      [
+        "0 3",
+        "0"
+      ]
+    ],
+    "note": "O(1). Không nhân để tránh tràn số; kiểm tra đề gốc về cách in dấu.",
+    "practice": true,
+    "status": "Bài luyện theo ảnh, chưa xác minh đề gốc"
+  },
+  "llcommands": {
+    "desc": "Giả định nhập q lệnh PUSH_BACK x hoặc PRINT; mỗi PRINT in một dòng.",
+    "pseudo": "Nối cuối bằng tail; PRINT duyệt head đến NULL.",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct Node { int data; struct Node* next; } Node;\nint main() {\n    Node *head=NULL,*tail=NULL;\n    int q,x;\n    char cmd[32];\n    scanf(\"%d\",&q);\n    while(q--) {\n        scanf(\"%31s\",cmd);\n        if(strcmp(cmd,\"PUSH_BACK\")==0) {\n            scanf(\"%d\",&x);\n            Node* p=malloc(sizeof(Node));\n            p->data=x; p->next=NULL;\n            if(head==NULL) head=p;\n            else tail->next=p;\n            tail=p;\n        } else if(strcmp(cmd,\"PRINT\")==0) {\n            for(Node* p=head;p!=NULL;p=p->next) printf(\"%d \",p->data);\n            printf(\"\\n\");\n        }\n    }\n    while(head!=NULL) { Node* p=head; head=head->next; free(p); }\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <cstring>\nusing namespace std;\nstruct Node { int data; Node* next; };\nint main() {\n    Node *head=NULL,*tail=NULL;\n    int q,x;\n    char cmd[32];\n    cin >> q;\n    while(q--) {\n        cin >> cmd;\n        if(strcmp(cmd,\"PUSH_BACK\")==0) {\n            cin >> x;\n            Node* p=new Node;\n            p->data=x; p->next=NULL;\n            if(head==NULL) head=p;\n            else tail->next=p;\n            tail=p;\n        } else if(strcmp(cmd,\"PRINT\")==0) {\n            for(Node* p=head;p!=NULL;p=p->next) cout << p->data << \" \";\n            cout << \"\\n\";\n        }\n    }\n    while(head!=NULL) { Node* p=head; head=head->next; delete p; }\n    return 0;\n}\n",
+    "tests": [
+      [
+        "4\nPUSH_BACK 2\nPUSH_BACK 5\nPRINT\nPRINT",
+        "2 5 \n2 5"
+      ]
+    ],
+    "note": "PUSH_BACK O(1), PRINT O(n). Chưa rõ đề dùng số lệnh hay đọc đến EOF.",
+    "practice": true,
+    "status": "Bài luyện theo ảnh, chưa xác minh đề gốc"
   }
 };
