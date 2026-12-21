@@ -917,5 +917,61 @@ window.PUOJ_SOLUTIONS = {
     "note": "PUSH_BACK O(1), PRINT O(n). Chưa rõ đề dùng số lệnh hay đọc đến EOF.",
     "practice": true,
     "status": "Bài luyện theo ảnh, chưa xác minh đề gốc"
+  },
+  "min": {
+    "desc": "Phần tử nhỏ nhất của mảng",
+    "pseudo": "Xem comment trong code.",
+    "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n, x, minVal;\n    cin >> n >> minVal; // n > 0; lấy số đầu làm min.\n    // i=1 vì đã nhập số đầu; nhập n-1 số còn lại.\n    for (int i = 1; i < n; i++) {\n        cin >> x;\n        if (x < minVal) {\n            minVal = x;\n        }\n    }\n    cout << minVal;\n    return 0;\n}\n",
+    "tests": [
+      [
+        "5\n8 4 6 2 3",
+        "2"
+      ]
+    ],
+    "note": "Code C++ tham khảo; chưa xác minh định dạng đề gốc hoặc AC.",
+    "practice": true,
+    "status": "practice"
+  },
+  "avg3": {
+    "desc": "Trung bình cộng ba số",
+    "pseudo": "Xem comment trong code.",
+    "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    double a, b, c;\n    cin >> a >> b >> c;\n    cout << (a + b + c) / 3;\n    return 0;\n}\n",
+    "tests": [
+      [
+        "1 2 3",
+        "2"
+      ]
+    ],
+    "note": "Code C++ tham khảo; chưa xác minh định dạng đề gốc hoặc AC.",
+    "practice": true,
+    "status": "practice"
+  },
+  "sort3": {
+    "desc": "Sắp xếp ba số",
+    "pseudo": "Xem comment trong code.",
+    "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int a, b, c, t;\n    cin >> a >> b >> c;\n    // Đổi chỗ từng cặp sai thứ tự.\n    if (a > b) { t = a; a = b; b = t; }\n    if (a > c) { t = a; a = c; c = t; }\n    if (b > c) { t = b; b = c; c = t; }\n    cout << a << \" \" << b << \" \" << c;\n    return 0;\n}\n",
+    "tests": [
+      [
+        "3 1 2",
+        "1 2 3"
+      ]
+    ],
+    "note": "Code C++ tham khảo; chưa xác minh định dạng đề gốc hoặc AC.",
+    "practice": true,
+    "status": "practice"
+  },
+  "collinear": {
+    "desc": "Ba điểm thẳng hàng",
+    "pseudo": "Xem comment trong code.",
+    "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    long long x1, y1, x2, y2, x3, y3;\n    cin >> x1 >> y1 >> x2 >> y2 >> x3 >> y3;\n    // Hai vector cùng phương nếu tích chéo bằng 0.\n    if ((x2-x1)*(y3-y1) == (x3-x1)*(y2-y1)) {\n        cout << \"YES\";\n    } else {\n        cout << \"NO\";\n    }\n    return 0;\n}\n",
+    "tests": [
+      [
+        "0 0 1 1 2 2",
+        "YES"
+      ]
+    ],
+    "note": "Code C++ tham khảo; chưa xác minh định dạng đề gốc hoặc AC.",
+    "practice": true,
+    "status": "practice"
   }
 };
