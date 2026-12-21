@@ -34,7 +34,18 @@ window.PUOJ_SOLUTIONS = {
     ],
     "note": "C++ cơ bản: viết trực tiếp trong main, không tách hàm thừa. Chưa xác nhận AC bản sửa.",
     "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, pos;\n    cin >> n >> pos;\n    int a[100005];\n\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n\n    // Dịch trái từ vị trí pos-1 đến ô áp cuối.\n    for (int i = pos - 1; i < n - 1; i++) {\n        a[i] = a[i + 1];\n    }\n    n--;\n\n    for (int i = 0; i < n; i++) {\n        cout << a[i] << \" \";\n    }\n    return 0;\n}\n",
-    "status": "Tham khảo, chưa nộp PUOJ"
+    "status": "Đã đối chiếu đề gốc; chưa xác nhận AC trên PUOJ.",
+    "source": "https://puoj.phenikaa-uni.edu.vn/problem/list_03",
+    "officialExamples": [
+      [
+        "5 2\n1 2 3 4 5",
+        "1 3 4 5"
+      ],
+      [
+        "1 1\n6",
+        ""
+      ]
+    ]
   },
   "cnt": {
     "desc": "Đọc n,u; đếm số lần u xuất hiện trong n số.",
@@ -46,13 +57,28 @@ window.PUOJ_SOLUTIONS = {
         "2"
       ],
       [
+        "1 7\n6",
+        "0"
+      ],
+      [
         "0 5",
         "0"
       ]
     ],
     "note": "C++ cơ bản: viết trực tiếp trong main, không tách hàm thừa. Chưa xác nhận AC bản sửa.",
     "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, u, x, tong = 0;\n    cin >> n >> u;\n\n    // Nhập n số, gặp u thì tăng tong.\n    for (int i = 0; i < n; i++) {\n        cin >> x;\n        if (x == u) {\n            tong++;\n        }\n    }\n    cout << tong;\n    return 0;\n}\n",
-    "status": "Tham khảo, chưa nộp PUOJ"
+    "status": "Đã đối chiếu đề gốc; chưa xác nhận AC trên PUOJ.",
+    "source": "https://puoj.phenikaa-uni.edu.vn/problem/list_02",
+    "officialExamples": [
+      [
+        "5 2\n2 2 9 3 1",
+        "2"
+      ],
+      [
+        "1 7\n6",
+        "0"
+      ]
+    ]
   },
   "word": {
     "desc": "Đọc dòng S và từ X; đếm từ bằng X, phân biệt hoa thường. Không dùng hàm tách từ.",
@@ -124,8 +150,15 @@ window.PUOJ_SOLUTIONS = {
       ]
     ],
     "note": "O(n). Giữ nguyên danh sách bằng cách nối trước đổi head. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa. Vòng lặp nhập và gọi hàm thêm nằm trong main.",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next;\n};\n\nNode* createNode(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = NULL;\n    return newNode;\n}\n\nvoid printList(Node* head) {\n    Node* temp = head; // Giữ nguyên head.\n    // Còn Node thì in; dừng khi temp bằng NULL.\n    while (temp != NULL) {\n        cout << temp->data << \" \";\n        temp = temp->next; // Sang Node kế tiếp.\n    }\n    cout << \"\\n\";\n}\n\nNode* addAtHead(Node* head, int value) {\n    Node* newNode = createNode(value);\n    newNode->next = head; // Nối đầu cũ trước khi đổi head.\n    return newNode; // Node mới là đầu danh sách.\n}\n\nint main() {\n    int n;\n    cin >> n;\n    Node* head = NULL;\n    // Nhập n số, mỗi lần cập nhật đầu danh sách.\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        head = addAtHead(head, x);\n    }\n    printList(head);\n    return 0;\n}\n",
-    "status": "Tham khảo, chưa nộp PUOJ"
+    "cpp": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next;\n};\n\nNode* createNode(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = NULL;\n    return newNode;\n}\n\nvoid printList(Node* head) {\n    Node* temp = head; // Giữ nguyên head.\n    // Còn Node thì in; dừng khi temp bằng NULL.\n    while (temp != NULL) {\n        cout << temp->data << \" \";\n        temp = temp->next; // Sang Node kế tiếp.\n    }\n    cout << \"\\n\";\n}\n\nNode* addAtHead(Node* head, int value) {\n    Node* newNode = createNode(value);\n    newNode->next = head; // Nối đầu cũ trước khi đổi head.\n    return newNode; // Trả địa chỉ nút mới; chưa đổi head trong main.\n}\n\nint main() {\n    int n;\n    cin >> n;\n    Node* head = NULL;\n    // Nhập n số, mỗi lần cập nhật đầu danh sách.\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        head = addAtHead(head, x); // Gán địa chỉ trả về làm đầu mới.\n    }\n    printList(head);\n    return 0;\n}\n",
+    "status": "Đã đối chiếu đề gốc; chưa xác nhận AC trên PUOJ.",
+    "source": "https://puoj.phenikaa-uni.edu.vn/problem/ll01",
+    "officialExamples": [
+      [
+        "4\n2 6 7 9",
+        "9 7 6 2"
+      ]
+    ]
   },
   "tail": {
     "desc": "Thêm lần lượt n số vào cuối DSLK đơn.",
@@ -143,7 +176,14 @@ window.PUOJ_SOLUTIONS = {
     ],
     "note": "Giữ tail giúp O(n) tổng. Bản C++ dùng head và tail ngay trong main, thêm cuối O(1), không dùng Node*&. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa. Vòng lặp nhập và gọi hàm thêm nằm trong main.",
     "cpp": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next;\n};\n\nNode* createNode(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = NULL;\n    return newNode;\n}\n\nvoid printList(Node* head) {\n    Node* temp = head; // Giữ nguyên head.\n    // Còn Node thì in; dừng khi temp bằng NULL.\n    while (temp != NULL) {\n        cout << temp->data << \" \";\n        temp = temp->next; // Sang Node kế tiếp.\n    }\n    cout << \"\\n\";\n}\n\nNode* addAtTail(Node* tail, int value) {\n    Node* newNode = createNode(value);\n    // Nếu đã có nút cuối, nối nó với nút mới.\n    if (tail != NULL) {\n        tail->next = newNode;\n    }\n    return newNode; // Trả về nút cuối mới.\n}\n\nint main() {\n    int n;\n    cin >> n;\n    Node* head = NULL;\n    Node* tail = NULL;\n    // Nhập n giá trị; mỗi lần cập nhật nút cuối.\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        tail = addAtTail(tail, x);\n        if (head == NULL) {\n            head = tail; // Nút đầu tiên cũng là nút cuối.\n        }\n    }\n    printList(head);\n    return 0;\n}\n",
-    "status": "Tham khảo, chưa nộp PUOJ"
+    "status": "Đã đối chiếu đề gốc; chưa xác nhận AC trên PUOJ.",
+    "source": "https://puoj.phenikaa-uni.edu.vn/problem/ll02",
+    "officialExamples": [
+      [
+        "4\n2 1 5 9",
+        "2 1 5 9"
+      ]
+    ]
   },
   "mid": {
     "desc": "Mỗi truy vấn a,b: thêm a sau node đầu tiên có data=b, nếu không thấy b thì thêm đầu.",
@@ -733,6 +773,14 @@ window.PUOJ_SOLUTIONS = {
     "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, pos, val;\n    cin >> n >> pos >> val;\n    int a[100006];\n\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n\n    // Dịch phải từ cuối về pos-1 để không ghi đè.\n    for (int i = n - 1; i >= pos - 1; i--) {\n        a[i + 1] = a[i];\n    }\n    a[pos - 1] = val;\n    n++;\n\n    for (int i = 0; i < n; i++) {\n        cout << a[i] << \" \";\n    }\n    return 0;\n}\n",
     "tests": [
       [
+        "5 4 2\n1 2 3 4 5",
+        "1 2 3 2 4 5"
+      ],
+      [
+        "1 1 1\n6",
+        "1 6"
+      ],
+      [
         "4 2 7\n1 2 3 4",
         "1 7 2 3 4"
       ],
@@ -742,8 +790,18 @@ window.PUOJ_SOLUTIONS = {
       ]
     ],
     "note": "C++ cơ bản: viết trực tiếp trong main, không tách hàm thừa. Chưa xác nhận AC bản sửa.",
-    "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
-    "practice": true
+    "status": "Đã đối chiếu đề gốc; chưa xác nhận AC trên PUOJ.",
+    "source": "https://puoj.phenikaa-uni.edu.vn/problem/list_04",
+    "officialExamples": [
+      [
+        "5 4 2\n1 2 3 4 5",
+        "1 2 3 2 4 5"
+      ],
+      [
+        "1 1 1\n6",
+        "1 6"
+      ]
+    ]
   },
   "minmax": {
     "desc": "Giả định: nhập n rồi n số; tạo DSLK đơn, in min và max nếu không rỗng.",
