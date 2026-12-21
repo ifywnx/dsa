@@ -20,7 +20,7 @@ window.PUOJ_SOLUTIONS = {
   },
   "del": {
     "desc": "Đọc n, v và n phần tử; xóa phần tử thứ v (1-based).",
-    "pseudo": "pos=v−1; dịch A[i+1] sang A[i] từ pos; giảm n; in.",
+    "pseudo": "Mảng đánh số từ 1; dịch từ v đến n-1, in n-1 phần tử.",
     "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    int n, v, a[100005]; // Khai báo mảng và biến.\n    scanf(\"%d%d\", &n, &v); // Nhập n và vị trí xóa.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        scanf(\"%d\", &a[i]); // Nhập a[i].\n\n    for (int i = v - 1; i < n - 1; i++) // Duyệt từ vị trí xóa.\n        a[i] = a[i + 1]; // Dịch trái một ô.\n\n    n--; // Giảm số phần tử.\n\n    for (int i = 0; i < n; i++) // Duyệt mảng kết quả.\n        printf(\"%d \", a[i]); // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "tests": [
       [
@@ -32,8 +32,8 @@ window.PUOJ_SOLUTIONS = {
         ""
       ]
     ],
-    "note": "O(n), dùng mảng thường. Dịch trái rồi giảm n.",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, pos, a[100005];\n    cin >> n >> pos; // n: số phần tử; pos: vị trí xóa từ 1.\n    // i=0 đến n-1: nhập đủ n phần tử, i++ sang ô tiếp theo.\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n    // pos-1: đổi vị trí từ 1 sang chỉ số từ 0.\n    // i<n-1: dừng ở ô áp cuối để a[i+1] không vượt dãy.\n    // i++: đi từ vị trí xóa về cuối, dịch trái.\n    for (int i = pos - 1; i < n - 1; i++) {\n        a[i] = a[i + 1];\n    }\n    n--; // Giảm số phần tử.\n    // In từ ô 0 đến n-1 sau khi xóa.\n    for (int i = 0; i < n; i++) {\n        cout << a[i] << \" \";\n    }\n    return 0;\n}\n",
+    "note": "O(n), dùng mảng thường. Dịch trái rồi giảm n. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nvoid input(int a[], int n) {\n    // Nhập từ vị trí 1 đến n, giống cách đánh số trong đề.\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n    }\n}\n\nvoid output(int a[], int n) {\n    // In đúng n phần tử, mỗi lần sang ô tiếp theo.\n    for (int i = 1; i <= n; i++) {\n        cout << a[i] << \" \";\n    }\n}\n\nvoid erase(int a[], int n, int v) {\n    // Từ vị trí xóa đến n-1: lấy ô bên phải đè lên ô hiện tại.\n    // Dừng trước n để không đọc a[n+1].\n    for (int i = v; i < n; i++) {\n        a[i] = a[i + 1];\n    }\n}\n\nint main() {\n    int n, v, a[100006];\n    cin >> n >> v;\n    input(a, n);\n    erase(a, n, v);\n    output(a, n - 1);\n    return 0;\n}\n",
     "status": "Tham khảo, chưa nộp PUOJ"
   },
   "cnt": {
@@ -50,8 +50,8 @@ window.PUOJ_SOLUTIONS = {
         "0"
       ]
     ],
-    "note": "O(n), O(1) bộ nhớ. Đọc và đếm ngay, không cần mảng.",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, u, x, tong = 0;\n    cin >> n >> u; // u là số cần đếm.\n    // i=0 đến n-1: nhập đủ n số; i++ sang lần nhập tiếp.\n    // Không cần mảng vì nhập đến đâu đếm đến đó.\n    for (int i = 0; i < n; i++) {\n        cin >> x;\n        if (x == u) {\n            tong++;\n        }\n    }\n    cout << tong;\n    return 0;\n}\n",
+    "note": "O(n), O(1) bộ nhớ. Đọc và đếm ngay, không cần mảng. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint dem(int n, int u) {\n    int x, tong = 0;\n    // Lặp n lần, nhập đến đâu đếm đến đó.\n    for (int i = 1; i <= n; i++) {\n        cin >> x;\n        if (x == u) {\n            tong++;\n        }\n    }\n    return tong;\n}\n\nint main() {\n    int n, u;\n    cin >> n >> u;\n    cout << dem(n, u);\n    return 0;\n}\n",
     "status": "Tham khảo, chưa nộp PUOJ"
   },
   "word": {
@@ -123,13 +123,13 @@ window.PUOJ_SOLUTIONS = {
         "9 7 6 2"
       ]
     ],
-    "note": "O(n). Giữ nguyên danh sách bằng cách nối trước đổi head.",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next;\n};\n\nNode* createNode(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = NULL;\n    return newNode;\n}\n\nvoid printList(Node* head) {\n    Node* temp = head; // Giữ nguyên head.\n    // Còn Node thì in; dừng khi temp bằng NULL.\n    while (temp != NULL) {\n        cout << temp->data << \" \";\n        temp = temp->next; // Sang Node kế tiếp.\n    }\n    cout << \"\\n\";\n}\n\nNode* addAtHead(Node* head, int value) {\n    Node* newNode = createNode(value);\n    newNode->next = head; // Nối đầu cũ trước khi đổi head.\n    return newNode; // Node mới là đầu danh sách.\n}\n\nint main() {\n    int n, x;\n    cin >> n;\n    Node* head = NULL;\n    // i=0 đến n-1: nhập và thêm đúng n Node.\n    for (int i = 0; i < n; i++) {\n        cin >> x;\n        head = addAtHead(head, x);\n    }\n    printList(head);\n    return 0;\n}\n",
+    "note": "O(n). Giữ nguyên danh sách bằng cách nối trước đổi head. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next;\n};\n\nNode* createNode(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = NULL;\n    return newNode;\n}\n\nvoid printList(Node* head) {\n    Node* temp = head; // Giữ nguyên head.\n    // Còn Node thì in; dừng khi temp bằng NULL.\n    while (temp != NULL) {\n        cout << temp->data << \" \";\n        temp = temp->next; // Sang Node kế tiếp.\n    }\n    cout << \"\\n\";\n}\n\nNode* addAtHead(Node* head, int value) {\n    Node* newNode = createNode(value);\n    newNode->next = head; // Nối đầu cũ trước khi đổi head.\n    return newNode; // Node mới là đầu danh sách.\n}\n\nNode* inputList(int n) {\n    Node* head = NULL;\n    // Nhập n số, mỗi lần cập nhật đầu danh sách.\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        head = addAtHead(head, x);\n    }\n    return head;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    Node* head = inputList(n);\n    printList(head);\n    return 0;\n}\n",
     "status": "Tham khảo, chưa nộp PUOJ"
   },
   "tail": {
     "desc": "Thêm lần lượt n số vào cuối DSLK đơn.",
-    "pseudo": "Tạo Node mới. Nếu head rỗng, gán head = Node mới; nếu không, nối tail->next với Node mới. Cuối cùng cập nhật tail. Không dùng tham chiếu con trỏ.",
+    "pseudo": "addAtTail nhận nút cuối cũ, nối nút mới và trả về nút cuối mới. inputList giữ head và tail; O(n).",
     "code": "#include <stdio.h> // Thư viện nhập scanf và xuất printf trong C.\n#include <stdlib.h> // Thư viện cấp phát malloc, giải phóng free và exit.\n\ntypedef struct Node { // Khai báo cấu trúc Node và tạo tên kiểu Node trong C.\n    int data; // Lưu giá trị dữ liệu của Node.\n    struct Node* next; // Lưu địa chỉ Node tiếp theo.\n} Node; // Kết thúc cấu trúc, đặt tên kiểu là Node.\n\nNode* createNode(int x) { // Tạo một Node mới và trả về địa chỉ của nó.\n    Node* p = (Node*) malloc(sizeof(Node)); // Cấp phát đủ bộ nhớ cho một Node; p lưu địa chỉ.\n    if (!p) // Kiểm tra cấp phát Node có thất bại không.\n        exit(1); // Dừng chương trình khi gặp lỗi cấp phát bộ nhớ.\n    p->data = x; // Gán giá trị x vào trường dữ liệu của Node p.\n    p->next = NULL; // Đặt liên kết next rỗng, chưa có Node kế tiếp.\n    return p; // Trả về địa chỉ đang lưu trong p.\n} // Kết thúc khối.\n\nvoid printList(Node* head) { // Duyệt từ head để in từng phần tử của danh sách.\n    Node* p = head; // Bắt đầu từ Node đầu.\n    while (p != NULL) { // Còn Node thì tiếp tục.\n        printf(\"%d\", p->data); // In dữ liệu Node.\n        if (p->next != NULL) { // Nếu còn Node sau.\n            printf(\" \"); // In dấu cách.\n        } // Kết thúc if.\n        p = p->next; // Sang Node tiếp theo.\n    } // Kết thúc duyệt.\n    puts(\"\"); // Xuống dòng sau khi in kết quả.\n} // Kết thúc khối.\n\nint main(void) { // Hàm main là nơi chương trình bắt đầu chạy.\n    int n, x; // n là số phần tử; x lưu giá trị vừa nhập.\n    Node* head = NULL; // Địa chỉ Node đầu.\n    Node* tail = NULL; // Địa chỉ Node cuối.\n    scanf(\"%d\", &n); // Đọc dữ liệu từ đầu vào vào n.\n    for (int i = 0; i < n; i++) { // Lặp qua n phần tử theo chỉ số từ 0 đến n-1.\n        scanf(\"%d\", &x); // Đọc dữ liệu từ đầu vào vào x.\n        Node* p = createNode(x); // Tạo Node chứa x và lưu địa chỉ vào p.\n        if (head == NULL) // Kiểm tra head chưa trỏ đến Node nào.\n            head = p; // Cập nhật head để trỏ đến Node p.\n        else // Chạy nhánh này nếu điều kiện trước sai.\n            tail->next = p; // Nối Node cuối cũ với Node mới.\n        tail = p; // Cập nhật tail trỏ đến Node cuối mới.\n    } // Kết thúc khối.\n    printList(head); // In dữ liệu các Node theo thứ tự từ head.\n    while (head != NULL) { // Duyệt và giải phóng các Node còn lại đến khi head rỗng.\n        Node* p = head; // Sao chép địa chỉ đầu danh sách vào p, không sao chép Node.\n        head = head->next; // Chuyển head sang Node kế tiếp.\n        free(p); // Giải phóng bộ nhớ.\n    } // Kết thúc khối.\n    return 0; // Kết thúc chương trình thành công.\n} // Kết thúc khối.\n",
     "tests": [
       [
@@ -141,8 +141,8 @@ window.PUOJ_SOLUTIONS = {
         ""
       ]
     ],
-    "note": "Giữ tail giúp O(n) tổng. Bản C++ dùng head và tail ngay trong main, thêm cuối O(1), không dùng Node*&.",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next;\n};\n\nNode* createNode(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = NULL;\n    return newNode;\n}\n\nvoid printList(Node* head) {\n    Node* temp = head; // Giữ nguyên head.\n    // Còn Node thì in; dừng khi temp bằng NULL.\n    while (temp != NULL) {\n        cout << temp->data << \" \";\n        temp = temp->next; // Sang Node kế tiếp.\n    }\n    cout << \"\\n\";\n}\n\nint main() {\n    int n, x;\n    cin >> n;\n    Node* head = NULL; // Địa chỉ Node đầu.\n    Node* tail = NULL; // Địa chỉ Node cuối, giúp thêm cuối O(1).\n    // i=0 đến n-1: nhập đủ n giá trị, mỗi lượt thêm một Node.\n    for (int i = 0; i < n; i++) {\n        cin >> x;\n        Node* newNode = createNode(x); // Tạo Node chứa x.\n        if (head == NULL) {\n            head = newNode; // Node đầu tiên.\n        } else {\n            tail->next = newNode; // Nối Node cuối cũ với Node mới.\n        }\n        tail = newNode; // Node mới trở thành cuối danh sách.\n    }\n    printList(head);\n    return 0;\n}\n",
+    "note": "Giữ tail giúp O(n) tổng. Bản C++ dùng head và tail ngay trong main, thêm cuối O(1), không dùng Node*&. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next;\n};\n\nNode* createNode(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = NULL;\n    return newNode;\n}\n\nvoid printList(Node* head) {\n    Node* temp = head; // Giữ nguyên head.\n    // Còn Node thì in; dừng khi temp bằng NULL.\n    while (temp != NULL) {\n        cout << temp->data << \" \";\n        temp = temp->next; // Sang Node kế tiếp.\n    }\n    cout << \"\\n\";\n}\n\nNode* addAtTail(Node* tail, int value) {\n    Node* newNode = createNode(value);\n    // Nếu đã có nút cuối, nối nó với nút mới.\n    if (tail != NULL) {\n        tail->next = newNode;\n    }\n    return newNode; // Trả về nút cuối mới.\n}\n\nNode* inputList(int n) {\n    Node* head = NULL;\n    Node* tail = NULL;\n    // Nhập n giá trị; mỗi lần cập nhật nút cuối.\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        tail = addAtTail(tail, x);\n        if (head == NULL) {\n            head = tail; // Nút đầu tiên cũng là nút cuối.\n        }\n    }\n    return head;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    Node* head = inputList(n);\n    printList(head);\n    return 0;\n}\n",
     "status": "Tham khảo, chưa nộp PUOJ"
   },
   "mid": {
@@ -728,9 +728,9 @@ window.PUOJ_SOLUTIONS = {
   },
   "ins": {
     "desc": "Giả định: nhập n, vị trí v (từ 1), giá trị x, rồi n phần tử; in mảng sau chèn.",
-    "pseudo": "Dịch phải từ n-1 về pos, gán x, tăng n.",
+    "pseudo": "Mảng đánh số từ 1; dịch từ n về p, gán a[p]=v, in n+1 phần tử.",
     "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    int n, p, v, a[100006]; // Khai báo mảng và biến.\n    scanf(\"%d%d%d\", &n, &p, &v); // Nhập n, vị trí p và giá trị v.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        scanf(\"%d\", &a[i]); // Nhập a[i].\n\n    for (int i = n; i >= p; i--) // Duyệt từ cuối về p.\n        a[i] = a[i - 1]; // Dịch phải một ô.\n\n    a[p - 1] = v; // Ghi giá trị mới.\n    n++; // Tăng số phần tử.\n\n    for (int i = 0; i < n; i++) // Duyệt mảng kết quả.\n        printf(\"%d \", a[i]); // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, pos, val, a[100006];\n    cin >> n >> pos >> val; // Số phần tử, vị trí từ 1, giá trị mới.\n    // i=0 đến n-1: nhập đủ n số.\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n    // i=n-1: bắt đầu ở ô cuối.\n    // pos-1: chỉ số cần chèn vì mảng đếm từ 0.\n    // i--: đi lùi để không ghi đè dữ liệu chưa dịch.\n    for (int i = n - 1; i >= pos - 1; i--) {\n        a[i + 1] = a[i]; // Dịch phải một ô.\n    }\n    a[pos - 1] = val;\n    n++;\n    // In đủ n phần tử sau khi thêm.\n    for (int i = 0; i < n; i++) {\n        cout << a[i] << \" \";\n    }\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nvoid input(int a[], int n) {\n    // Nhập từ vị trí 1 đến n, giống cách đánh số trong đề.\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n    }\n}\n\nvoid output(int a[], int n) {\n    // In đúng n phần tử, mỗi lần sang ô tiếp theo.\n    for (int i = 1; i <= n; i++) {\n        cout << a[i] << \" \";\n    }\n}\n\nvoid insert(int a[], int n, int p, int v) {\n    // Bắt đầu ở cuối; đi lùi tới p để không ghi đè dữ liệu.\n    for (int i = n; i >= p; i--) {\n        a[i + 1] = a[i];\n    }\n    a[p] = v;\n}\n\nint main() {\n    int n, p, v, a[100006];\n    cin >> n >> p >> v;\n    input(a, n);\n    insert(a, n, p, v);\n    output(a, n + 1);\n    return 0;\n}\n",
     "tests": [
       [
         "4 2 7\n1 2 3 4",
@@ -741,7 +741,7 @@ window.PUOJ_SOLUTIONS = {
         "8"
       ]
     ],
-    "note": "O(n), dùng mảng thường. Dịch phải rồi chèn. Giả định n ≤ 100005, vị trí p từ 1 và thứ tự nhập n p v; chưa đối chiếu đề gốc.",
+    "note": "O(n), dùng mảng thường. Dịch phải rồi chèn. Giả định n ≤ 100005, vị trí p từ 1 và thứ tự nhập n p v; chưa đối chiếu đề gốc. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
     "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
@@ -884,7 +884,7 @@ window.PUOJ_SOLUTIONS = {
     "desc": "Giả định nhập hai số nguyên, in -1, 0 hoặc 1 tương ứng dấu tích.",
     "pseudo": "Nếu có số 0 in 0; cùng dấu in 1; khác dấu in -1.",
     "code": "#include <stdio.h>\nint main() {\n    long long a,b;\n    scanf(\"%lld%lld\",&a,&b);\n    if (a==0 || b==0) printf(\"0\");\n    else if ((a>0 && b>0)||(a<0 && b<0)) printf(\"1\");\n    else printf(\"-1\");\n    return 0;\n}\n",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n    // Có số 0 thì tích bằng 0.\n    if (a == 0 || b == 0) {\n        cout << 0;\n    } else if ((a > 0 && b > 0) || (a < 0 && b < 0)) {\n        cout << 1; // Cùng dấu.\n    } else {\n        cout << -1; // Trái dấu.\n    }\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint xetDau(long long a, long long b) {\n    if (a == 0 || b == 0) {\n        return 0;\n    }\n    // Cùng dấu thì tích dương, không cần nhân.\n    if ((a > 0 && b > 0) || (a < 0 && b < 0)) {\n        return 1;\n    }\n    return -1;\n}\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n    cout << xetDau(a, b);\n    return 0;\n}\n",
     "tests": [
       [
         "-2 3",
@@ -899,22 +899,22 @@ window.PUOJ_SOLUTIONS = {
         "0"
       ]
     ],
-    "note": "O(1). Không nhân để tránh tràn số; kiểm tra đề gốc về cách in dấu.",
+    "note": "O(1). Không nhân để tránh tràn số; kiểm tra đề gốc về cách in dấu. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
     "practice": true,
     "status": "Bài luyện theo ảnh, chưa xác minh đề gốc"
   },
   "llcommands": {
     "desc": "Giả định nhập q lệnh PUSH_BACK x hoặc PRINT; mỗi PRINT in một dòng.",
-    "pseudo": "Tạo Node mới. Nếu head rỗng, gán head = Node mới; nếu không, nối tail->next với Node mới. Cuối cùng cập nhật tail. Không dùng tham chiếu con trỏ.",
+    "pseudo": "Dùng chung addAtTail với bài thêm cuối; process xử lý q lệnh.",
     "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct Node { int data; struct Node* next; } Node;\nint main() {\n    Node *head=NULL,*tail=NULL;\n    int q,x;\n    char cmd[32];\n    scanf(\"%d\",&q);\n    while(q--) {\n        scanf(\"%31s\",cmd);\n        if(strcmp(cmd,\"PUSH_BACK\")==0) {\n            scanf(\"%d\",&x);\n            Node* p=malloc(sizeof(Node));\n            p->data=x; p->next=NULL;\n            if(head==NULL) head=p;\n            else tail->next=p;\n            tail=p;\n        } else if(strcmp(cmd,\"PRINT\")==0) {\n            for(Node* p=head;p!=NULL;p=p->next) printf(\"%d \",p->data);\n            printf(\"\\n\");\n        }\n    }\n    while(head!=NULL) { Node* p=head; head=head->next; free(p); }\n    return 0;\n}\n",
-    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next;\n};\n\nNode* createNode(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = NULL;\n    return newNode;\n}\n\nvoid printList(Node* head) {\n    Node* temp = head; // Giữ nguyên head.\n    // Còn Node thì in; dừng khi temp bằng NULL.\n    while (temp != NULL) {\n        cout << temp->data << \" \";\n        temp = temp->next; // Sang Node kế tiếp.\n    }\n    cout << \"\\n\";\n}\n\nint main() {\n    int q, x;\n    cin >> q;\n    Node* head = NULL; // Địa chỉ Node đầu.\n    Node* tail = NULL; // Địa chỉ Node cuối, giúp thêm cuối O(1).\n    // i=0 đến q-1: xử lý đủ q lệnh, i++ sang lệnh tiếp.\n    for (int i = 0; i < q; i++) {\n        string cmd;\n        cin >> cmd;\n        if (cmd == \"PUSH_BACK\") {\n            cin >> x;\n            Node* newNode = createNode(x); // Tạo Node chứa x.\n            if (head == NULL) {\n                head = newNode; // Node đầu tiên.\n            } else {\n                tail->next = newNode; // Nối Node cuối cũ với Node mới.\n            }\n            tail = newNode; // Node mới trở thành cuối danh sách.\n        } else if (cmd == \"PRINT\") {\n            printList(head);\n        }\n    }\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next;\n};\n\nNode* createNode(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = NULL;\n    return newNode;\n}\n\nvoid printList(Node* head) {\n    Node* temp = head; // Giữ nguyên head.\n    // Còn Node thì in; dừng khi temp bằng NULL.\n    while (temp != NULL) {\n        cout << temp->data << \" \";\n        temp = temp->next; // Sang Node kế tiếp.\n    }\n    cout << \"\\n\";\n}\n\nNode* addAtTail(Node* tail, int value) {\n    Node* newNode = createNode(value);\n    // Nếu đã có nút cuối, nối nó với nút mới.\n    if (tail != NULL) {\n        tail->next = newNode;\n    }\n    return newNode; // Trả về nút cuối mới.\n}\n\nvoid process(int q) {\n    Node* head = NULL;\n    Node* tail = NULL;\n    // Lặp q lần, mỗi lần đọc và xử lý một lệnh.\n    for (int i = 0; i < q; i++) {\n        string cmd;\n        cin >> cmd;\n        if (cmd == \"PUSH_BACK\") {\n            int x;\n            cin >> x;\n            tail = addAtTail(tail, x);\n            if (head == NULL) {\n                head = tail;\n            }\n        } else if (cmd == \"PRINT\") {\n            printList(head);\n        }\n    }\n}\n\nint main() {\n    int q;\n    cin >> q;\n    process(q);\n    return 0;\n}\n",
     "tests": [
       [
         "4\nPUSH_BACK 2\nPUSH_BACK 5\nPRINT\nPRINT",
         "2 5 \n2 5"
       ]
     ],
-    "note": "PUSH_BACK O(1), PRINT O(n). Chưa rõ đề dùng số lệnh hay đọc đến EOF. Bản C++ dùng head và tail ngay trong main, thêm cuối O(1), không dùng Node*&.",
+    "note": "PUSH_BACK O(1), PRINT O(n). Chưa rõ đề dùng số lệnh hay đọc đến EOF. Bản C++ dùng head và tail ngay trong main, thêm cuối O(1), không dùng Node*&. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
     "practice": true,
     "status": "Bài luyện theo ảnh, chưa xác minh đề gốc"
   },
