@@ -20,7 +20,7 @@ window.PUOJ_SOLUTIONS = {
   },
   "del": {
     "desc": "Đọc n, v và n phần tử; xóa phần tử thứ v (1-based).",
-    "pseudo": "Mảng đánh số từ 1; dịch từ v đến n-1, in n-1 phần tử.",
+    "pseudo": "Dịch trái từ v-1 đến n-2; giảm n rồi in.",
     "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    int n, v, a[100005]; // Khai báo mảng và biến.\n    scanf(\"%d%d\", &n, &v); // Nhập n và vị trí xóa.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        scanf(\"%d\", &a[i]); // Nhập a[i].\n\n    for (int i = v - 1; i < n - 1; i++) // Duyệt từ vị trí xóa.\n        a[i] = a[i + 1]; // Dịch trái một ô.\n\n    n--; // Giảm số phần tử.\n\n    for (int i = 0; i < n; i++) // Duyệt mảng kết quả.\n        printf(\"%d \", a[i]); // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "tests": [
       [
@@ -32,13 +32,13 @@ window.PUOJ_SOLUTIONS = {
         ""
       ]
     ],
-    "note": "O(n), dùng mảng thường. Dịch trái rồi giảm n. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nvoid input(int a[], int n) {\n    // Nhập từ vị trí 1 đến n, giống cách đánh số trong đề.\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n    }\n}\n\nvoid output(int a[], int n) {\n    // In đúng n phần tử, mỗi lần sang ô tiếp theo.\n    for (int i = 1; i <= n; i++) {\n        cout << a[i] << \" \";\n    }\n}\n\nvoid erase(int a[], int n, int v) {\n    // Từ vị trí xóa đến n-1: lấy ô bên phải đè lên ô hiện tại.\n    // Dừng trước n để không đọc a[n+1].\n    for (int i = v; i < n; i++) {\n        a[i] = a[i + 1];\n    }\n}\n\nint main() {\n    int n, v, a[100006];\n    cin >> n >> v;\n    input(a, n);\n    erase(a, n, v);\n    output(a, n - 1);\n    return 0;\n}\n",
+    "note": "C++: nhập và xuất trong main, chỉ tách thuật toán. Mảng 0-based. Chưa xác nhận AC bản sửa.",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nvoid xoa(int a[], int n, int v) {\n    // Dịch trái từ vị trí v-1 tới ô áp cuối.\n    for (int i = v - 1; i < n - 1; i++) {\n        a[i] = a[i + 1];\n    }\n}\n\nint main() {\n    int n, v;\n    int a[100006];\n    cin >> n >> v;\n\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n\n    xoa(a, n, v);\n    n--;\n\n    for (int i = 0; i < n; i++) {\n        cout << a[i] << \" \";\n    }\n    return 0;\n}\n",
     "status": "Tham khảo, chưa nộp PUOJ"
   },
   "cnt": {
     "desc": "Đọc n,u; đếm số lần u xuất hiện trong n số.",
-    "pseudo": "count=0; đọc từng x; nếu x=u thì tăng count; in.",
+    "pseudo": "Duyệt mảng từ 0 đến n-1, tăng tong nếu a[i]==u.",
     "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    int n, u, x, dem = 0; // dem đếm số lần xuất hiện.\n    scanf(\"%d%d\", &n, &u); // Nhập n và u.\n\n    for (int i = 0; i < n; i++) { // Lặp n lần.\n        scanf(\"%d\", &x); // Nhập một số.\n        if (x == u) // Nếu x bằng u.\n            dem++; // Tăng biến đếm.\n    }\n\n    printf(\"%d\", dem); // In số lần xuất hiện.\n\n    return 0; // Kết thúc chương trình.\n}\n",
     "tests": [
       [
@@ -50,8 +50,8 @@ window.PUOJ_SOLUTIONS = {
         "0"
       ]
     ],
-    "note": "O(n), O(1) bộ nhớ. Đọc và đếm ngay, không cần mảng. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nint dem(int n, int u) {\n    int x, tong = 0;\n    // Lặp n lần, nhập đến đâu đếm đến đó.\n    for (int i = 1; i <= n; i++) {\n        cin >> x;\n        if (x == u) {\n            tong++;\n        }\n    }\n    return tong;\n}\n\nint main() {\n    int n, u;\n    cin >> n >> u;\n    cout << dem(n, u);\n    return 0;\n}\n",
+    "note": "C++: nhập và xuất trong main, chỉ tách thuật toán. Mảng 0-based. Chưa xác nhận AC bản sửa.",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint dem(int a[], int n, int u) {\n    int tong = 0;\n    // Duyệt đủ n phần tử, tăng đếm nếu bằng u.\n    for (int i = 0; i < n; i++) {\n        if (a[i] == u) {\n            tong++;\n        }\n    }\n    return tong;\n}\n\nint main() {\n    int n, u;\n    int a[100006];\n    cin >> n >> u;\n\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n\n    cout << dem(a, n, u);\n    return 0;\n}\n",
     "status": "Tham khảo, chưa nộp PUOJ"
   },
   "word": {
@@ -728,9 +728,9 @@ window.PUOJ_SOLUTIONS = {
   },
   "ins": {
     "desc": "Giả định: nhập n, vị trí v (từ 1), giá trị x, rồi n phần tử; in mảng sau chèn.",
-    "pseudo": "Mảng đánh số từ 1; dịch từ n về p, gán a[p]=v, in n+1 phần tử.",
+    "pseudo": "Dịch phải từ n-1 về p-1; gán a[p-1]=v, tăng n rồi in.",
     "code": "#include <stdio.h> // Thư viện nhập xuất.\n\nint main() { // Bắt đầu chương trình.\n    int n, p, v, a[100006]; // Khai báo mảng và biến.\n    scanf(\"%d%d%d\", &n, &p, &v); // Nhập n, vị trí p và giá trị v.\n\n    for (int i = 0; i < n; i++) // Duyệt n phần tử.\n        scanf(\"%d\", &a[i]); // Nhập a[i].\n\n    for (int i = n; i >= p; i--) // Duyệt từ cuối về p.\n        a[i] = a[i - 1]; // Dịch phải một ô.\n\n    a[p - 1] = v; // Ghi giá trị mới.\n    n++; // Tăng số phần tử.\n\n    for (int i = 0; i < n; i++) // Duyệt mảng kết quả.\n        printf(\"%d \", a[i]); // In phần tử.\n\n    return 0; // Kết thúc chương trình.\n}\n",
-    "cpp": "#include <iostream>\nusing namespace std;\n\nvoid input(int a[], int n) {\n    // Nhập từ vị trí 1 đến n, giống cách đánh số trong đề.\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n    }\n}\n\nvoid output(int a[], int n) {\n    // In đúng n phần tử, mỗi lần sang ô tiếp theo.\n    for (int i = 1; i <= n; i++) {\n        cout << a[i] << \" \";\n    }\n}\n\nvoid insert(int a[], int n, int p, int v) {\n    // Bắt đầu ở cuối; đi lùi tới p để không ghi đè dữ liệu.\n    for (int i = n; i >= p; i--) {\n        a[i + 1] = a[i];\n    }\n    a[p] = v;\n}\n\nint main() {\n    int n, p, v, a[100006];\n    cin >> n >> p >> v;\n    input(a, n);\n    insert(a, n, p, v);\n    output(a, n + 1);\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nvoid them(int a[], int n, int p, int v) {\n    // Duyệt ngược từ cuối tới p-1 để tránh ghi đè.\n    for (int i = n - 1; i >= p - 1; i--) {\n        a[i + 1] = a[i];\n    }\n    a[p - 1] = v;\n}\n\nint main() {\n    int n, p, v;\n    int a[100006];\n    cin >> n >> p >> v;\n\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n\n    them(a, n, p, v);\n    n++;\n\n    for (int i = 0; i < n; i++) {\n        cout << a[i] << \" \";\n    }\n    return 0;\n}\n",
     "tests": [
       [
         "4 2 7\n1 2 3 4",
@@ -741,7 +741,7 @@ window.PUOJ_SOLUTIONS = {
         "8"
       ]
     ],
-    "note": "O(n), dùng mảng thường. Dịch phải rồi chèn. Giả định n ≤ 100005, vị trí p từ 1 và thứ tự nhập n p v; chưa đối chiếu đề gốc. Bản C++ tách hàm, giữ main ngắn; chưa xác nhận AC bản sửa.",
+    "note": "C++: nhập và xuất trong main, chỉ tách thuật toán. Mảng 0-based. Chưa xác nhận AC bản sửa.",
     "status": "Chương trình hoàn chỉnh theo giả định – chưa xác minh đề gốc",
     "practice": true
   },
