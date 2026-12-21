@@ -503,6 +503,33 @@ window.PUOJ_BANK = {
       "topic": "DSLK đơn",
       "visual": "head",
       "hint": "Thêm đầu từng ký tự A-Z; khi đầy bỏ node cuối. Bắt buộc DSLK đơn."
+    },
+    {
+      "id": "sign",
+      "no": null,
+      "title": "Xét dấu của tích hai số a × b",
+      "slug": null,
+      "topic": "Cơ bản",
+      "visual": "",
+      "hint": "Xét số 0 và dấu của hai số, không cần nhân."
+    },
+    {
+      "id": "llcommands",
+      "no": null,
+      "title": "Tạo và in DSLK đơn: PUSH_BACK và PRINT",
+      "slug": null,
+      "topic": "DSLK đơn",
+      "visual": "",
+      "hint": "Giữ head và tail; PUSH_BACK nối cuối, PRINT duyệt từ đầu."
+    },
+    {
+      "id": "brackets",
+      "no": null,
+      "title": "Kiểm tra dấu đóng mở ngoặc đúng thứ tự",
+      "slug": null,
+      "topic": "Stack – Queue",
+      "visual": "",
+      "hint": "Push ngoặc mở, pop khi gặp ngoặc đóng tương ứng."
     }
   ],
   "sets": [
@@ -1044,7 +1071,7 @@ window.PUOJ_BANK = {
     {
       "attempt": 4,
       "name": "TH1 · N03.TH1",
-      "date": "09/09/2026",
+      "date": "09/09/2026 · Đề lớp bạn kỳ trước",
       "items": [
         [
           "sum",
@@ -1065,6 +1092,251 @@ window.PUOJ_BANK = {
         [
           "ins",
           2
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TH2",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "del"
+        ],
+        [
+          "head"
+        ],
+        [
+          "tail"
+        ],
+        [
+          "llcommands"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TH3",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "ins"
+        ],
+        [
+          "dh"
+        ],
+        [
+          "dt"
+        ],
+        [
+          "dm"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TH5",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "stack2"
+        ],
+        [
+          "squery"
+        ],
+        [
+          "brackets"
+        ],
+        [
+          "rh"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TH6",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "ins"
+        ],
+        [
+          "queue"
+        ],
+        [
+          "qquery"
+        ],
+        [
+          "rt"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TH7",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "pre"
+        ],
+        [
+          "in"
+        ],
+        [
+          "post"
+        ],
+        [
+          "rdh"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TH8",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "bs"
+        ],
+        [
+          "bi"
+        ],
+        [
+          "bd"
+        ],
+        [
+          "search"
+        ],
+        [
+          "binary"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TH9",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "sort"
+        ],
+        [
+          "top3"
+        ],
+        [
+          "find1"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TH10",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "dist"
+        ],
+        [
+          "merge"
+        ],
+        [
+          "adler"
+        ],
+        [
+          "djb"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TEST2",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "sign"
+        ],
+        [
+          "ins"
+        ],
+        [
+          "cnt"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TEST3",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "rev"
+        ],
+        [
+          "tail"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TEST5",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "cnt"
+        ],
+        [
+          "del"
+        ],
+        [
+          "dt"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "TEST6",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "del"
+        ],
+        [
+          "squery"
+        ],
+        [
+          "dh"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "Kiểm tra 1",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "cnt"
+        ],
+        [
+          "tail"
+        ],
+        [
+          "stack2"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "name": "Kiểm tra 2",
+      "date": "Đề lớp bạn kỳ trước · ảnh tổng hợp",
+      "items": [
+        [
+          "cnt"
+        ],
+        [
+          "bs"
+        ],
+        [
+          "qquery"
         ]
       ]
     }
