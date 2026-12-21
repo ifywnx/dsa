@@ -20,7 +20,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c
 const label=s=>s.attempt===5?"Lần 4":s.attempt===4?"Lần 3":s.attempt===3?"Cuối kỳ":"Lần "+s.attempt;
 const statuses=["Chưa học","Đang làm","Hiểu nhưng chưa AC","AC","Tự làm được"];
 const key="dsa.puoj.v1";let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
-let active="",lang="cpp",shown=[];try{lang=localStorage.getItem("dsa.puoj.lang")==="c"?"c":"cpp"}catch{}
+let active="",lang="cpp",shown=[],exam=null,examTimer=null;try{lang=localStorage.getItem("dsa.puoj.lang")==="c"?"c":"cpp"}catch{}
 function state(id){const s=saved[id]?.status;return Number.isInteger(s)&&s>=0&&s<5?s:0}
 function feedback(t){$("feedback").textContent=t}
 function save(){try{localStorage.setItem(key,JSON.stringify(saved));feedback("Đã lưu trên thiết bị.")}catch{feedback("Không thể lưu tiến độ.")}}
@@ -76,7 +76,8 @@ function renderToday(){
  const groups=sets.map((s,i)=>({s,i})).filter(x=>x.s.attempt===5);
  const ids=[...new Set(groups.flatMap(x=>x.s.items.map(y=>y[0])))];
  const learned=ids.filter(id=>state(id)===4).length;
- el.innerHTML='<h2>Ôn tập lớp hiện tại · Lần 4</h2><div class="small">N01.TH2 · '+learned+'/'+ids.length+' bài tự làm được (tự đánh dấu)</div><div class="quick">'+groups.map(({s,i})=>'<button data-quick="'+i+'">'+esc(s.name)+' · '+s.items.length+' bài</button>').join("")+'</div><progress max="'+Math.max(1,ids.length)+'" value="'+learned+'" style="width:100%"></progress><div class="small">TEST2 / TH2 dự kiến là đề tham khảo, chưa phải đề chính thức.</div>';
+ el.innerHTML='<h2>Ôn tập lớp hiện tại · Lần 4</h2><div class="small">N01.TH2 · '+learned+'/'+ids.length+' bài tự làm được (tự đánh dấu)</div><div class="quick">'+groups.map(({s,i})=>'<button data-quick="'+i+'">'+esc(s.name)+' · '+s.items.length+' bài</button>').join("")+'</div><progress max="'+Math.max(1,ids.length)+'" value="'+learned+'" style="width:100%"></progress><div class="small">TEST2 / TH2 dự kiến là đề tham khảo, chưa phải đề chính thức.</div><div class="quick"><button id="exam-start">Thi thử đề đang chọn</button><button id="exam-end" hidden>Kết thúc thi thử</button><strong id="exam-clock" aria-live="off"></strong></div><div id="exam-result" role="status"></div>';
+ $("exam-start").onclick=startExam;$("exam-end").onclick=endExam;paintExam();
  el.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>{$("q").value="";$("attempt").value="5";sessions();$("session").value=b.dataset.quick;active="";refreshList();render()});
 }
 const oral={
@@ -88,12 +89,32 @@ const oral={
  llcommands:[["PUSH_BACK làm gì?","Thêm Node vào cuối."],["PRINT dừng khi nào?","Khi con trỏ duyệt bằng NULL."]],
  min:[["Vì sao i=1?","Đã nhập phần tử đầu làm min."],["Vì sao không khởi tạo min bằng 0?","Mảng toàn số dương sẽ cho kết quả sai."]]
 };
+function paintExam(){
+ const clock=$("exam-clock");if(!clock)return;
+ $("exam-start").hidden=!!exam;$("exam-end").hidden=!exam;
+ if(!exam){clock.textContent="";return}
+ const left=Math.max(0,Math.ceil((exam.end-Date.now())/1000));
+ clock.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+" · "+exam.name;
+ if(!left)endExam();
+}
+function startExam(){
+ const sel=$("session").value;
+ if(sel===""){alert("Chọn một đề trước khi thi thử.");return}
+ const s=sets[Number(sel)];if(!s)return;
+ exam={name:s.name,ids:s.items.map(x=>x[0]),end:Date.now()+30*60000,done:{}};
+ clearInterval(examTimer);examTimer=setInterval(paintExam,1000);render();
+}
+function endExam(){
+ if(!exam)return;
+ const result=exam;exam=null;clearInterval(examTimer);examTimer=null;render();
+ $("exam-result").textContent="Kết thúc "+result.name+": "+Object.keys(result.done).length+"/"+result.ids.length+" bài đã tự đánh dấu hoàn thành. Chưa chấm đúng sai.";
+}
 function mountPractice(p,s){
  let old=$("practicebox");if(old)old.remove();
  const el=document.createElement("section");el.id="practicebox";el.className="panel practicebox";
  const qs=oral[p.id]||[["Ý tưởng chính của bài? ",p.hint||s.pseudo||"Xem lời giải."],["Điều kiện dừng và trường hợp biên?","Tự giải thích dựa trên code và thử các ví dụ."]];
  el.innerHTML='<h2>Luyện tự viết & vấn đáp</h2><p class="small">Tự viết trước khi mở đáp án. So sánh văn bản không thay thế biên dịch hay chấm PUOJ.</p><textarea id="practice-input" spellcheck="false" placeholder="Viết code của bạn tại đây…"></textarea><div class="quick"><button id="practice-check">So sánh code</button><button id="practice-reveal">Xem đáp án ngắn</button><button id="practice-clear">Xóa bản nháp</button></div><p id="practice-result" role="status"></p><pre id="practice-answer" hidden></pre><h3>Thầy hỏi gì?</h3>'+qs.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join("");
- const grid=$("content").querySelector(".studygrid");if(!grid)return;grid.after(el);
+ const grid=$("content").querySelector(".studygrid");if(!grid)return;grid.after(el);if(exam&&exam.ids.includes(p.id)){const mark=document.createElement("button");mark.textContent=exam.done[p.id]?"Đã hoàn thành (tự đánh dấu)":"Đánh dấu hoàn thành bài thi";mark.onclick=()=>{exam.done[p.id]=true;mark.textContent="Đã hoàn thành (tự đánh dấu)"};el.prepend(mark);}
  const draftKey="dsa.practice."+p.id+"."+lang,inp=$("practice-input");
  try{inp.value=localStorage.getItem(draftKey)||""}catch{}
  inp.oninput=()=>{try{localStorage.setItem(draftKey,inp.value)}catch{}};
